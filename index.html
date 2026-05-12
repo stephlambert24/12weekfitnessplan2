@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="12 Week Plan">
+<title>My 12-Week Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f3;--s1:#ffffff;--s2:#f2f1ee;--s3:#e8e7e4;--br:rgba(0,0,0,0.08);--br2:rgba(0,0,0,0.13);--tx:#1a1a1a;--mu:#6b6b6b;--mu2:#999;--gn:#2e7d52;--gnd:rgba(46,125,82,0.1);--am:#b45309;--amd:rgba(180,83,9,0.1);--rd:#b91c1c;--rdd:rgba(185,28,28,0.08);--bl:#3730a3;--bld:rgba(55,48,163,0.1);--pu:#6d28d9;--pud:rgba(109,40,217,0.1);--r:14px;--rs:9px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{font-family:sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding-top:var(--sat);padding-bottom:calc(68px + var(--sab));-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(247,246,243,0.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--br);padding:10px 16px 9px;display:flex;justify-content:space-between;align-items:center}
+.tb-brand h1{font-family:'DM Serif Display',serif;font-size:17px;font-weight:400;color:var(--tx)}
+.tb-brand p{font-size:10px;color:var(--mu);margin-top:1px}
+.wsel{display:flex;align-items:center;gap:6px}
+.wbtn{width:28px;height:28px;border:1px solid var(--br2);background:var(--s1);border-radius:8px;cursor:pointer;font-size:16px;color:var(--mu);display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.wbtn:active{background:var(--s2)}
+.wnum{font-family:'DM Serif Display',serif;font-size:13px;color:var(--gn);min-width:50px;text-align:center}
+.tabnav{position:sticky;top:48px;z-index:99;background:rgba(247,246,243,0.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--br);display:flex}
+.tnbtn{flex:1;padding:8px 2px 7px;border:none;background:transparent;font-size:10px;font-weight:500;color:var(--mu);cursor:pointer;border-bottom:2px solid transparent;font-family:sans-serif;letter-spacing:0.04em;text-transform:uppercase;transition:all 0.15s;-webkit-tap-highlight-color:transparent}
+.tnbtn.on{color:var(--gn);border-bottom-color:var(--gn)}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(247,246,243,0.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--br);display:flex;padding-bottom:var(--sab)}
+.nbtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 2px 5px;border:none;background:transparent;cursor:pointer;color:var(--mu2);font-family:sans-serif;gap:2px;-webkit-tap-highlight-color:transparent;transition:color 0.2s}
+.nbtn.on{color:var(--gn)}
+.nico{font-size:18px;line-height:1}
+.nlbl{font-size:9px;font-weight:500;letter-spacing:0.04em;text-transform:uppercase}
+.scr{display:none;padding:13px 13px 0}
+.scr.on{display:block}
+.hero{border-radius:var(--r);padding:16px 18px;margin-bottom:10px;border:1px solid var(--br);position:relative}
+.hero.p1{background:linear-gradient(135deg,rgba(46,125,82,0.08) 0%,var(--s1) 100%)}
+.hero.p2{background:linear-gradient(135deg,rgba(180,83,9,0.08) 0%,var(--s1) 100%)}
+.hero.p3{background:linear-gradient(135deg,rgba(109,40,217,0.08) 0%,var(--s1) 100%)}
+.hero-tag{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px}
+.hero.p1 .hero-tag{color:var(--gn)}.hero.p2 .hero-tag{color:var(--am)}.hero.p3 .hero-tag{color:var(--pu)}
+.hero-name{font-family:'DM Serif Display',serif;font-size:19px;margin-bottom:3px;color:var(--tx)}
+.hero-desc{font-size:11px;color:var(--mu);line-height:1.5;max-width:200px}
+.hero-right{position:absolute;right:18px;top:16px;text-align:right}
+.hero-kcal{font-family:'DM Serif Display',serif;font-size:26px}
+.hero.p1 .hero-kcal{color:var(--gn)}.hero.p2 .hero-kcal{color:var(--am)}.hero.p3 .hero-kcal{color:var(--pu)}
+.hero-klbl{font-size:10px;color:var(--mu)}
+.hero-pace{font-size:12px;font-weight:600;margin-top:5px}
+.hero.p1 .hero-pace{color:var(--gn)}.hero.p2 .hero-pace{color:var(--am)}.hero.p3 .hero-pace{color:var(--pu)}
+.hero-plbl{font-size:9px;color:var(--mu)}
+.sg2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sc{background:var(--s1);border:1px solid var(--br);border-radius:var(--r);padding:11px 12px}
+.sc-l{font-size:9px;color:var(--mu);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px;font-weight:500}
+.sc-v{font-family:'DM Serif Display',serif;font-size:18px;color:var(--tx)}
+.sc-s{font-size:10px;color:var(--mu);margin-top:1px}
+.sc.gn .sc-v{color:var(--gn)}.sc.am .sc-v{color:var(--am)}.sc.pu .sc-v{color:var(--pu)}.sc.bl .sc-v{color:var(--bl)}
+.wdots{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:10px}
+.wdot{border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 1px;gap:2px;border:1px solid var(--br);background:var(--s1);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wdot.sel{border-width:2px}
+.wdot.easy{background:rgba(46,125,82,0.07);border-color:rgba(46,125,82,0.25);color:var(--gn)}.wdot.easy.sel{border-color:var(--gn)}
+.wdot.tempo{background:rgba(180,83,9,0.07);border-color:rgba(180,83,9,0.25);color:var(--am)}.wdot.tempo.sel{border-color:var(--am)}
+.wdot.intvl,.wdot.race{background:rgba(185,28,28,0.06);border-color:rgba(185,28,28,0.2);color:var(--rd)}.wdot.intvl.sel,.wdot.race.sel{border-color:var(--rd)}
+.wdot.gym{background:rgba(55,48,163,0.07);border-color:rgba(55,48,163,0.2);color:var(--bl)}.wdot.gym.sel{border-color:var(--bl)}
+.wdot.rest{color:var(--mu)}.wdot.rest.sel{border-color:var(--mu)}
+.wdi{font-size:13px;line-height:1}.wdd{font-size:7px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:inherit}.wdt{font-size:7px;color:var(--mu)}
+.dpills{display:flex;gap:5px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dpills::-webkit-scrollbar{display:none}
+.dpill{padding:5px 11px;border-radius:20px;border:1px solid var(--br);background:var(--s1);font-size:11px;cursor:pointer;color:var(--mu);white-space:nowrap;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+.dpill.on{background:var(--gn);color:#fff;border-color:var(--gn);font-weight:500}
+.card{background:var(--s1);border:1px solid var(--br);border-radius:var(--r);padding:13px 14px;margin-bottom:10px}
+.ct{font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.chip{display:inline-block;font-size:8px;font-weight:600;padding:2px 6px;border-radius:20px;margin-bottom:2px;letter-spacing:0.04em;text-transform:uppercase}
+.cg{background:var(--gnd);color:var(--gn)}.ca{background:var(--amd);color:var(--am)}.cb{background:var(--bld);color:var(--bl)}.cr{background:var(--rdd);color:var(--rd)}
+.mrow{display:grid;grid-template-columns:64px 1fr auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--br);align-items:start}
+.mrow:last-child{border-bottom:none}
+.mtime{font-size:9px;color:var(--mu);padding-top:2px;font-weight:500;text-transform:uppercase;letter-spacing:0.04em}
+.mname{font-size:12px;line-height:1.4;font-weight:500;color:var(--tx)}
+.mdet{font-size:11px;color:var(--mu);margin-top:1px;line-height:1.4;font-weight:300}
+.mkcal{font-size:10px;color:var(--mu2);margin-top:2px}
+.mtip{font-size:10px;color:var(--pu);margin-top:2px;font-style:italic}
+.ebtn{background:var(--s2);border:1px solid var(--br);border-radius:6px;padding:3px 8px;font-size:11px;color:var(--mu);cursor:pointer;font-family:sans-serif;-webkit-tap-highlight-color:transparent;flex-shrink:0}
+.ebtn:active{background:var(--s3)}
+.sess{border-radius:var(--rs);padding:11px 12px;margin-bottom:9px;border-left:3px solid transparent}
+.sess.easy{background:rgba(46,125,82,0.06);border-left-color:var(--gn)}
+.sess.tempo{background:rgba(180,83,9,0.06);border-left-color:var(--am)}
+.sess.intvl,.sess.race{background:rgba(185,28,28,0.06);border-left-color:var(--rd)}
+.sess.gym{background:rgba(55,48,163,0.06);border-left-color:var(--bl)}
+.sess.rest{background:var(--s2);border-left-color:var(--br2)}
+.sh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px}
+.stitle{font-family:'DM Serif Display',serif;font-size:15px;color:var(--tx)}
+.sbadge{font-size:9px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:0.06em}
+.sbe{background:var(--gnd);color:var(--gn)}.sbt{background:var(--amd);color:var(--am)}.sbi,.sbr{background:var(--rdd);color:var(--rd)}.sbg{background:var(--bld);color:var(--bl)}.sbx{background:var(--s2);color:var(--mu)}
+.sdet{font-size:12px;color:var(--mu);line-height:1.6;margin-bottom:4px}
+.space-chip{display:inline-block;font-size:11px;font-weight:500;background:var(--s2);border:1px solid var(--br2);border-radius:7px;padding:4px 10px;margin-top:4px;color:var(--tx)}
+.snote{font-size:10px;color:var(--mu2);margin-top:6px;font-style:italic;line-height:1.5}
+.macrow{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.macl{font-size:10px;color:var(--mu);width:50px;flex-shrink:0}
+.mact{flex:1;height:4px;background:var(--s3);border-radius:2px;overflow:hidden}
+.macf{height:4px;border-radius:2px;transition:width 0.4s}
+.macv{font-size:10px;color:var(--mu);width:30px;text-align:right;flex-shrink:0}
+.abtn{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:9px 14px;border-radius:10px;border:1px solid var(--br2);background:var(--s2);font-size:12px;color:var(--mu);cursor:pointer;font-family:sans-serif;font-weight:500;-webkit-tap-highlight-color:transparent}
+.abtn.on{background:var(--gnd);border-color:rgba(46,125,82,0.3);color:var(--gn)}
+.lpills{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.lpill{font-size:11px;padding:6px 12px;border-radius:20px;background:var(--s2);color:var(--mu);border:1px solid var(--br);cursor:pointer;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+.lpill.on{background:var(--gnd);color:var(--gn);border-color:rgba(46,125,82,0.3);font-weight:500}
+.tip{background:var(--s2);border:1px solid var(--br);border-radius:var(--rs);padding:10px 12px;margin-top:8px;font-size:11px;color:var(--mu);line-height:1.7}
+.tip strong{color:var(--tx);font-weight:500}
+.divider{border-top:1px solid var(--br);margin:10px 0}
+.pt{height:6px;background:var(--s3);border-radius:3px;margin:7px 0 4px;overflow:hidden}
+.pf{height:6px;border-radius:3px;transition:width 0.4s}
+.plbls{display:flex;justify-content:space-between;font-size:9px;color:var(--mu)}
+.pbig{font-family:'DM Serif Display',serif;font-size:26px;color:var(--tx)}
+.wform{background:var(--s1);border:1px solid var(--br);border-radius:var(--r);padding:13px 14px;margin-bottom:10px}
+.wrow{display:flex;gap:7px;align-items:center;margin-top:10px}
+.winput{flex:1;padding:9px 11px;border:1px solid var(--br2);border-radius:var(--rs);font-size:16px;font-family:'DM Serif Display',serif;background:var(--s1);color:var(--tx);-webkit-appearance:none;appearance:none}
+.winput:focus{outline:none;border-color:var(--gn)}
+.wsbtn{padding:9px 14px;border-radius:var(--rs);border:none;background:var(--gn);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:sans-serif;-webkit-tap-highlight-color:transparent}
+.wentry{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--br)}
+.wentry:last-child{border-bottom:none}
+.wew{font-size:11px;color:var(--mu)}.wewt{font-family:'DM Serif Display',serif;font-size:14px;color:var(--tx)}
+.wchange{font-size:10px;padding:2px 6px;border-radius:8px;font-weight:600}
+.wcd{background:var(--gnd);color:var(--gn)}.wcu{background:var(--rdd);color:var(--rd)}.wcs{background:var(--s2);color:var(--mu)}
+.wdel{background:none;border:none;font-size:11px;cursor:pointer;color:var(--mu2);padding:4px 6px;font-family:'DM Sans',sans-serif}
+.wchrt{width:100%;margin-top:10px}
+.dgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.dcell{background:var(--s2);border:1px solid var(--br);border-radius:7px;padding:4px 3px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dcell:active{background:var(--s3)}
+.dcd{font-size:7px;font-weight:600;text-transform:uppercase;color:var(--mu);margin-bottom:2px;letter-spacing:0.03em}
+.dcn{font-size:9px;line-height:1.3;color:var(--tx)}
+.dcb{font-size:7px;padding:1px 4px;border-radius:4px;margin-top:2px;display:inline-block;font-weight:700;text-transform:uppercase}
+.dcby{background:var(--bld);color:var(--bl)}.dcbr{background:var(--rdd);color:var(--rd)}
+.rwk{background:var(--s1);border:1px solid var(--br);border-radius:var(--r);margin-bottom:8px;overflow:hidden;border-left:3px solid transparent}
+.rwk.p1{border-left-color:var(--gn)}.rwk.p2{border-left-color:var(--am)}.rwk.p3{border-left-color:var(--pu)}
+.rwk-header{display:flex;justify-content:space-between;align-items:center;padding:12px 13px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.rwk-header:active{background:var(--s2)}
+.rwk-num{font-family:'DM Serif Display',serif;font-size:14px;color:var(--tx)}
+.rwk-ph{font-size:9px;color:var(--mu);background:var(--s2);padding:2px 8px;border-radius:20px;font-weight:500}
+.rwk-summary{display:flex;gap:5px;margin-top:5px}
+.rwk-pill{font-size:9px;padding:2px 8px;border-radius:20px;font-weight:500}
+.rwk-pill.se{background:rgba(46,125,82,0.1);color:var(--gn)}
+.rwk-pill.st{background:rgba(180,83,9,0.1);color:var(--am)}
+.rwk-pill.si{background:rgba(185,28,28,0.08);color:var(--rd)}
+.rwk-chevron{font-size:13px;color:var(--mu);transition:transform 0.25s;flex-shrink:0;margin-left:8px}
+.rwk.open .rwk-chevron{transform:rotate(180deg)}
+.rwk-body{display:none;padding:0 13px 13px;border-top:1px solid var(--br)}
+.rwk.open .rwk-body{display:block}
+.rwk-focus{font-size:11px;color:var(--mu);line-height:1.6;padding:10px 0 10px;border-bottom:1px solid var(--br);margin-bottom:10px}
+.rsd{background:var(--s2);border-radius:var(--rs);padding:10px 12px;margin-bottom:8px}
+.rsd:last-child{margin-bottom:0}
+.rsd-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.rsd-title{font-size:12px;font-weight:600;color:var(--tx)}
+.rsd-badge{font-size:9px;font-weight:600;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em}
+.rsd-steps{display:flex;flex-direction:column;gap:7px}
+.rsd-step{display:flex;align-items:flex-start;gap:8px}
+.rsd-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.rsd-text{font-size:11px;color:var(--mu);line-height:1.5}
+.rsd-text b{color:var(--tx);font-weight:500}
+.rsd-pace{display:inline-block;margin-top:4px;font-size:11px;font-weight:500;background:var(--s1);border:1px solid var(--br2);border-radius:6px;padding:2px 8px;color:var(--tx)}
+.pzg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+.pz{background:var(--s1);border:1px solid var(--br);border-radius:var(--r);padding:10px 11px}
+.pzn{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px;display:flex;align-items:center;gap:4px}
+.pzdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.pzp{font-family:'DM Serif Display',serif;font-size:15px}
+.pzd{font-size:10px;color:var(--mu);margin-top:2px;line-height:1.5}
+.ms{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--br)}
+.ms:last-child{border-bottom:none}
+.msw{font-size:11px;font-weight:500;color:var(--tx)}.mse{font-size:11px;color:var(--mu);margin-top:1px}
+.sgrplbl{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--mu);margin:14px 0 7px 1px}
+.srow{background:var(--s1);border:1px solid var(--br);margin-bottom:2px;display:flex;align-items:center;justify-content:space-between;padding:13px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.srow:first-of-type{border-radius:var(--r) var(--r) var(--rs) var(--rs)}.srow:last-of-type{border-radius:var(--rs) var(--rs) var(--r) var(--r)}.srow:only-child{border-radius:var(--r)}
+.srow:active{background:var(--s2)}
+.srow-l{font-size:13px;color:var(--tx)}.srow-r{display:flex;align-items:center;gap:4px}.srow-v{font-size:12px;color:var(--mu)}.srow-arr{font-size:16px;color:var(--mu2)}
+.srow.danger .srow-l{color:var(--rd)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:200;display:none;align-items:flex-end}
+.overlay.on{display:flex}
+.sheet{background:var(--s1);border-radius:20px 20px 0 0;border:1px solid var(--br);border-bottom:none;width:100%;padding:0 0 calc(20px + var(--sab));max-height:88vh;overflow-y:auto}
+.sheet-handle{width:32px;height:4px;background:var(--s3);border-radius:2px;margin:12px auto 14px}
+.sheet-title{font-family:'DM Serif Display',serif;font-size:19px;padding:0 18px 13px;border-bottom:1px solid var(--br)}
+.sheet-body{padding:16px 18px}
+.sfield{margin-bottom:13px}
+.sfield label{display:block;font-size:10px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px}
+.sfield input,.sfield textarea{width:100%;padding:10px 12px;border:1px solid var(--br2);border-radius:var(--rs);font-size:15px;font-family:sans-serif;background:var(--s1);color:var(--tx);-webkit-appearance:none;appearance:none}
+.sfield input:focus,.sfield textarea:focus{outline:none;border-color:var(--gn)}
+.sfield textarea{resize:vertical;min-height:66px;line-height:1.5}
+.sheet-actions{display:flex;gap:9px;margin-top:7px}
+.sbtn-c{flex:1;padding:12px;border-radius:var(--r);border:1px solid var(--br2);background:var(--s2);font-size:13px;font-weight:600;color:var(--mu);cursor:pointer;font-family:'DM Sans',sans-serif}
+.sbtn-s{flex:2;padding:12px;border-radius:var(--r);border:none;background:var(--gn);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.sbtn-d{width:100%;padding:11px;border-radius:var(--r);border:1px solid rgba(185,28,28,0.3);background:var(--rdd);color:var(--rd);font-size:12px;font-weight:600;cursor:pointer;font-family:sans-serif;margin-top:9px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--tx);color:var(--s1);padding:9px 16px;border-radius:20px;font-size:12px;font-weight:500;opacity:0;transition:all 0.3s;pointer-events:none;z-index:300;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.gap{height:12px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-brand">
+    <h1>My 12-Week Plan</h1>
+    <p id="topSub">5 kg loss &middot; sub-60 min 10k</p>
+  </div>
+  <div class="wsel">
+    <button class="wbtn" onclick="chWk(-1)">&#8249;</button>
+    <span class="wnum" id="wnum">Week 1</span>
+    <button class="wbtn" onclick="chWk(1)">&#8250;</button>
+  </div>
+</div>
+
+<div class="tabnav">
+  <button class="tnbtn on" onclick="showTab('today',this)">Today</button>
+  <button class="tnbtn" onclick="showTab('progress',this)">Progress</button>
+  <button class="tnbtn" onclick="showTab('dinners',this)">Dinners</button>
+  <button class="tnbtn" onclick="showTab('running',this)">Running</button>
+  <button class="tnbtn" onclick="showTab('food',this)">Food</button>
+  <button class="tnbtn" onclick="showTab('settings',this)">Settings</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="overlay" onclick="closeSh(event)">
+  <div class="sheet" id="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="shTitle">Edit</div>
+    <div class="sheet-body" id="shBody"></div>
+  </div>
+</div>
+
+<div class="scr on" id="scr-today">
+  <div class="hero p1" id="heroBanner">
+    <div class="hero-tag" id="heroTag">Phase 1 - Weeks 1-4</div>
+    <div class="hero-name" id="heroName">Base Building</div>
+    <div class="hero-desc" id="heroDesc">Build the aerobic engine before pushing pace.</div>
+    <div class="hero-right">
+      <div class="hero-kcal" id="heroKcal">1,850</div>
+      <div class="hero-klbl">kcal / day</div>
+      <div class="hero-pace" id="heroPace">6:30-7:00/km</div>
+      <div class="hero-plbl">easy pace</div>
+    </div>
+  </div>
+  <div class="wdots" id="wdots"></div>
+  <div class="dpills" id="dpills"></div>
+  <div class="card">
+    <div class="ct">Full day - <span id="dayLabel"></span></div>
+    <div id="mealContent"></div>
+  </div>
+  <div class="card">
+    <div class="ct" id="sessTitle">Today's session</div>
+    <div id="sessContent"></div>
+    <div class="divider"></div>
+    <div class="ct" style="margin-bottom:8px;">Daily macros</div>
+    <div id="macroContent"></div>
+  </div>
+  <div class="card">
+    <div class="ct">Meal log</div>
+    <div id="logContent"></div>
+  </div>
+  <div class="tip" id="tipContent"></div>
+  <div class="gap"></div>
+</div>
+
+<div class="scr" id="scr-progress">
+  <div class="wform">
+    <div class="ct" style="margin-bottom:5px;">Log Wednesday weight</div>
+    <div style="font-size:11px;color:var(--mu);line-height:1.7;">Weigh before breakfast. Set the week with the arrows at the top, then enter your weight.</div>
+    <div class="wrow">
+      <span style="font-size:11px;color:var(--mu);white-space:nowrap;">Week <span id="logWkNum">1</span></span>
+      <input class="winput" type="number" id="wInput" placeholder="70.0" step="0.1" min="30" max="300">
+      <span style="font-size:11px;color:var(--mu);">kg</span>
+      <button class="wsbtn" onclick="saveWt()">Save</button>
+    </div>
+    <div id="wEntries"></div>
+  </div>
+  <div class="card"><div class="ct">Weight chart</div><div class="wchrt" id="wChart"></div></div>
+  <div class="sg2" id="progStats"></div>
+  <div class="card"><div class="ct">Running progress</div><div id="runProg"></div></div>
+  <div class="card"><div class="ct">Milestones</div><div id="milestones"></div></div>
+  <div class="gap"></div>
+</div>
+
+<div class="scr" id="scr-dinners">
+  <div style="font-size:11px;color:var(--mu);line-height:1.7;margin-bottom:10px;">Every day has a unique dinner. Tap any cell to edit it.</div>
+  <div id="dinnerSched"></div>
+  <div class="gap"></div>
+</div>
+
+<div class="scr" id="scr-running">
+  <div class="sg2" id="rStats" style="margin-bottom:10px;"></div>
+  <div class="card" style="margin-bottom:10px;">
+    <div class="ct">Pace zones - set on your Garmin</div>
+    <div class="pzg">
+      <div class="pz"><div class="pzn"><span class="pzdot" style="background:var(--gn);"></span><span style="color:var(--gn);">Easy</span></div><div class="pzp" style="color:var(--gn);">6:30-7:15/km</div><div class="pzd">Full sentences. 65-75% max HR. Most of your running.</div></div>
+      <div class="pz"><div class="pzn"><span class="pzdot" style="background:var(--am);"></span><span style="color:var(--am);">Tempo</span></div><div class="pzp" style="color:var(--am);">5:40-6:00/km</div><div class="pzd">Few words only. 80-87% max HR. Your biggest 10k lever.</div></div>
+      <div class="pz"><div class="pzn"><span class="pzdot" style="background:var(--rd);"></span><span style="color:var(--rd);">Intervals</span></div><div class="pzp" style="color:var(--rd);">5:10-5:30/km</div><div class="pzd">Near max for short reps. Builds VO2max.</div></div>
+      <div class="pz"><div class="pzn"><span class="pzdot" style="background:var(--bl);"></span><span style="color:var(--bl);">Race pace</span></div><div class="pzp" style="color:var(--bl);">5:55-5:59/km</div><div class="pzd">Your sub-60 target. Controlled by week 10.</div></div>
+    </div>
+  </div>
+  <div class="ct" style="margin-bottom:7px;">Week-by-week plan - tap to expand</div>
+  <div id="runPlan"></div>
+  <div class="gap"></div>
+</div>
+
+
+<div class="scr" id="scr-food">
+
+  <!-- Search bar always visible at top -->
+  <div style="background:var(--s1);border:1px solid var(--br);border-radius:var(--r);padding:12px 13px;margin-bottom:10px;">
+    <div class="ct" style="margin-bottom:8px;">Search foods</div>
+    <input type="text" id="foodTabSearch" placeholder="Search e.g. chicken, rice, banana..." oninput="renderFoodTab(this.value)"
+      style="width:100%;padding:10px 12px;border:1px solid var(--br2);border-radius:var(--rs);font-size:14px;font-family:sans-serif;background:var(--s2);color:var(--tx);">
+    <div id="foodTabResults" style="margin-top:10px;max-height:280px;overflow-y:auto;"></div>
+  </div>
+
+  <!-- Custom foods added by user -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="ct" style="margin-bottom:0;">My custom foods</div>
+      <button onclick="openAddFood()" style="padding:7px 13px;border-radius:9px;border:none;background:var(--gn);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:sans-serif;-webkit-tap-highlight-color:transparent;">+ Add food</button>
+    </div>
+    <div id="customFoodsList"></div>
+  </div>
+
+  <!-- Browse built-in library by category -->
+  <div class="card">
+    <div class="ct" style="margin-bottom:10px;">Browse built-in library</div>
+    <div id="foodLibraryBrowse"></div>
+  </div>
+
+  <div class="gap"></div>
+</div>
+<div class="scr" id="scr-settings">
+  <div class="sgrplbl">Personal targets</div>
+  <div>
+    <div class="srow" onclick="openS('startWeight')"><span class="srow-l">Starting weight</span><div class="srow-r"><span class="srow-v" id="sv-startWeight">70 kg</span><span class="srow-arr">&#8250;</span></div></div>
+    <div class="srow" onclick="openS('goalWeight')"><span class="srow-l">Goal weight</span><div class="srow-r"><span class="srow-v" id="sv-goalWeight">65 kg</span><span class="srow-arr">&#8250;</span></div></div>
+  </div>
+  <div class="sgrplbl">Calories per phase</div>
+  <div>
+    <div class="srow" onclick="openS('kcal1')"><span class="srow-l">Phase 1 (weeks 1-4)</span><div class="srow-r"><span class="srow-v" id="sv-kcal1">1,850 kcal</span><span class="srow-arr">&#8250;</span></div></div>
+    <div class="srow" onclick="openS('kcal2')"><span class="srow-l">Phase 2 (weeks 5-8)</span><div class="srow-r"><span class="srow-v" id="sv-kcal2">1,800 kcal</span><span class="srow-arr">&#8250;</span></div></div>
+    <div class="srow" onclick="openS('kcal3')"><span class="srow-l">Phase 3 (weeks 9-12)</span><div class="srow-r"><span class="srow-v" id="sv-kcal3">1,750 kcal</span><span class="srow-arr">&#8250;</span></div></div>
+  </div>
+  <div class="sgrplbl">Running targets</div>
+  <div>
+    <div class="srow" onclick="openS('curr5k')"><span class="srow-l">Current 5k time</span><div class="srow-r"><span class="srow-v" id="sv-curr5k">28:55</span><span class="srow-arr">&#8250;</span></div></div>
+    <div class="srow" onclick="openS('curr10k')"><span class="srow-l">Current 10k time</span><div class="srow-r"><span class="srow-v" id="sv-curr10k">1:01:13</span><span class="srow-arr">&#8250;</span></div></div>
+    <div class="srow" onclick="openS('target10k')"><span class="srow-l">Target 10k time</span><div class="srow-r"><span class="srow-v" id="sv-target10k">Sub 1:00</span><span class="srow-arr">&#8250;</span></div></div>
+  </div>
+  <div class="sgrplbl">Data</div>
+  <div>
+    <div class="srow danger" onclick="clearAll()"><span class="srow-l">Reset all logged data</span><span class="srow-arr" style="color:var(--rd);">&#8250;</span></div>
+  </div>
+  <div class="gap"></div>
+</div>
+
+<div class="bnav">
+  <button class="nbtn on" onclick="showTab('today',this)"><span class="nico">&#128197;</span><span class="nlbl">Today</span></button>
+  <button class="nbtn" onclick="showTab('progress',this)"><span class="nico">&#9878;&#65039;</span><span class="nlbl">Progress</span></button>
+  <button class="nbtn" onclick="showTab('dinners',this)"><span class="nico">&#127869;&#65039;</span><span class="nlbl">Dinners</span></button>
+  <button class="nbtn" onclick="showTab('running',this)"><span class="nico">&#127939;</span><span class="nlbl">Running</span></button>
+  <button class="nbtn" onclick="showTab('food',this)"><span class="nico">&#127859;</span><span class="nlbl">Food</span></button>
+  <button class="nbtn" onclick="showTab('settings',this)"><span class="nico">&#9881;&#65039;</span><span class="nlbl">Settings</span></button>
+</div>
+
+<script>
+var DEF={startWeight:70,goalWeight:65,kcal1:1850,kcal2:1800,kcal3:1750,curr5k:'28:55',curr10k:'1:01:13',target10k:'Sub 1:00',bfName:'Greek yogurt (180g), 25g granola, mixed berries and chia seeds',bfMeta:'~340 kcal, 22g protein',bfKcal:340,lnName:'Tuna and sweetcorn on seeded bread - 100g tuna, sweetcorn, light mayo',lnMeta:'~380 kcal, 32g protein',lnKcal:380};
+function ld(k,d){try{var v=localStorage.getItem(k);return v!=null?JSON.parse(v):d;}catch(e){return d;}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var S=ld('s12w3',JSON.parse(JSON.stringify(DEF)));
+var wLog=ld('wl12w3',{});var mLog=ld('ml12w3',{});var sDone=ld('sd12w3',{});var dEdit=ld('de12w3',{});
+var CW=1,CD=0;
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var DAYFULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+var PAT=['easy','gym','tempo','gym','rest','long','rest'];
+function getDT(i,w){var b=PAT[i];return(b==='long'&&w>=9)?'race':b;}
+var PH=[
+  {tag:'Phase 1 - Weeks 1-4',name:'Base Building',desc:'Easy runs, introduce tempo. Build the aerobic engine.',cls:'p1',pace:'6:30-7:00/km'},
+  {tag:'Phase 2 - Weeks 5-8',name:'Speed Development',desc:'Intervals introduced, tempo at race pace.',cls:'p2',pace:'6:20-6:50/km'},
+  {tag:'Phase 3 - Weeks 9-12',name:'Race Sharpening',desc:'Race-pace runs, taper in week 12.',cls:'p3',pace:'6:10-6:40/km'}
+];
+function getPhase(w){return w<=4?PH[0]:w<=8?PH[1]:PH[2];}
+function getKcal(w){return w<=4?(S.kcal1||1850):w<=8?(S.kcal2||1800):(S.kcal3||1750);}
+var DDEF=[
+  {n:'Lasagne',y:true,l:'Lean 5% beef mince, reduced-fat cheese sauce, courgette and spinach layers. Green salad instead of garlic bread.',k:520,t:'Higher cal - skip afternoon snack to balance.',
+   ing:['500g lean 5% beef mince','1 onion, diced','2 garlic cloves, minced','1 tin chopped tomatoes','2 tbsp tomato puree','1 tsp dried oregano','1 courgette, thinly sliced','100g spinach','8-10 lasagne sheets','For the sauce: 400ml semi-skimmed milk, 2 tbsp plain flour, 1 tbsp butter','60g reduced-fat cheddar, grated','Salt, pepper, olive oil'],
+   rec:['Heat a little oil in a large pan. Brown the mince well, then set aside.','In the same pan soften the onion and garlic for 5 min.','Add back the mince, chopped tomatoes, puree, oregano, salt and pepper. Simmer 20 min.','Make the sauce: melt butter, stir in flour for 1 min, gradually whisk in milk until smooth and thickened. Season.','Layer in a baking dish: mince, courgette slices, spinach, lasagne sheets, cheese sauce. Repeat, finishing with cheese sauce and grated cheddar.','Bake at 190C for 35-40 min until golden and bubbling. Rest 10 min before serving.','Serve with a large green salad - no garlic bread needed.']},
+  {n:'Sweet and sour chicken',y:true,l:'Chicken breast, baked not fried. Reduced-sugar sauce. Brown rice (small), stir-fried veg.',k:480,t:'Great post-run - brown rice replenishes glycogen.',
+   ing:['2 chicken breasts, cut into chunks','1 red pepper, diced','1 yellow pepper, diced','1 onion, diced','1 tin pineapple chunks in juice (not syrup)','For the sauce: 3 tbsp reduced-sugar ketchup, 2 tbsp rice vinegar, 1 tbsp soy sauce, 1 tbsp honey, 1 tsp cornflour','150g brown rice (dry weight for 2)','Spring onions to garnish'],
+   rec:['Cook brown rice according to packet instructions.','Toss chicken chunks in a little oil, salt and pepper. Spread on a baking tray and bake at 200C for 20-22 min until cooked through.','Mix all sauce ingredients together in a jug. Drain pineapple, reserving 3 tbsp of the juice and add to sauce.','Stir-fry peppers and onion in a wok with a little oil for 4-5 min until slightly charred.','Add the pineapple chunks and stir-fry 1 min more.','Pour in the sauce and stir on high heat for 2 min until thickened and glossy.','Add baked chicken to the wok and toss to coat. Serve over brown rice, garnish with spring onions.']},
+  {n:'Fish cakes',y:true,l:'Salmon or cod, baked. Wholemeal flour binder. Large dressed salad or steamed greens.',k:420,t:'Omega-3s are brilliant for running recovery.',
+   ing:['300g salmon fillet (or cod), skinless','400g floury potatoes, peeled and cubed','2 tbsp wholemeal plain flour, plus extra for dusting','1 egg, beaten','2 spring onions, finely sliced','1 tbsp Dijon mustard','Zest of 1 lemon','Salt, pepper, olive oil','For serving: large mixed salad or steamed green beans and broccoli'],
+   rec:['Boil potatoes until tender, drain and mash well. Leave to cool.','Place fish on a lined baking tray, season, drizzle with oil. Bake at 200C for 15 min. Flake into chunks once cooled.','Mix mashed potato, flaked fish, spring onions, mustard, lemon zest, flour, salt and pepper together. Do not overwork.','Divide into 4 patties. Dust lightly with flour.','Brush with beaten egg. Place on a lined tray and bake at 200C for 20-22 min, turning halfway, until golden.','Serve with a large dressed salad or steamed greens and a wedge of lemon.']},
+  {n:'Cottage pie',y:true,l:'Lean 5% mince plus red lentils. Cauliflower-potato mash topping (half and half).',k:490,t:'Lentils add fibre and protein without changing the taste.',
+   ing:['400g lean 5% beef mince','100g dried red lentils, rinsed','1 onion, diced','2 carrots, diced','2 celery sticks, diced','2 garlic cloves, minced','1 tbsp tomato puree','200ml beef stock (low salt)','1 tbsp Worcestershire sauce','400g potatoes, peeled and cubed','400g cauliflower florets','Splash of milk, small knob of butter','Salt, pepper, olive oil'],
+   rec:['Brown the mince in a pan, drain any excess fat. Set aside.','Soften onion, carrot, celery and garlic in the same pan for 8 min.','Add back the mince, then stir in lentils, tomato puree, stock and Worcestershire sauce. Simmer 25 min until lentils are soft and sauce has thickened.','Meanwhile boil potatoes and cauliflower together until tender. Drain well.','Mash together with a splash of milk and small knob of butter. Season well.','Spoon mince into a baking dish. Spread mash evenly on top.','Bake at 200C for 20-25 min until the top is golden. Serve with steamed greens.']},
+  {n:'Stir fry',y:true,l:'Chicken or king prawns, loads of veg, reduced-salt soy, ginger and garlic. Small noodles or rice.',k:400,t:'One of your lowest-cal dinners - great for rest days.',
+   ing:['2 chicken breasts (or 200g raw king prawns)','1 red pepper, sliced','1 yellow pepper, sliced','2 pak choi, halved','100g sugar snap peas','2 garlic cloves, minced','2cm piece ginger, grated','3 tbsp reduced-salt soy sauce','1 tbsp sesame oil','1 tsp honey','150g medium egg noodles (or 150g brown rice)','1 tbsp vegetable oil','Spring onions and sesame seeds to finish'],
+   rec:['Cook noodles or rice according to packet instructions.','Mix soy sauce, sesame oil, honey, garlic and ginger in a small bowl.','Heat a wok until smoking hot. Add vegetable oil.','Slice chicken into strips and cook in the wok 5-6 min until cooked through. (For prawns, 2-3 min.) Remove and set aside.','In the same wok, stir-fry peppers and sugar snaps for 2-3 min on high heat.','Add pak choi and toss 1 min more.','Return the chicken or prawns to the wok, pour over the sauce and toss everything together for 1 min.','Serve over noodles or rice. Top with sliced spring onions and sesame seeds.']},
+  {n:'Chilli con carne',y:true,l:'Lean mince or half-lentil swap. Greek yogurt instead of soured cream. Small brown rice.',k:460,t:'Batch cook and freeze - excellent post-interval dinner.',
+   ing:['400g lean 5% beef mince','1 tin kidney beans, drained','100g dried red lentils, rinsed','1 tin chopped tomatoes','1 onion, diced','2 garlic cloves, minced','1 red pepper, diced','2 tsp cumin','1 tsp smoked paprika','Half tsp chilli flakes (adjust to taste)','1 tsp cocoa powder (secret ingredient)','200ml beef stock (low salt)','150g brown rice (dry weight for 2)','Plain Greek yogurt to serve','Fresh coriander (optional)'],
+   rec:['Brown the mince in a pan, drain fat. Set aside.','Soften onion, garlic and pepper for 6 min.','Add cumin, paprika and chilli flakes, stir 1 min until fragrant.','Add back the mince, then tip in tomatoes, kidney beans, lentils, stock and cocoa. Stir well.','Simmer on low heat for 30-40 min, stirring occasionally, until thick and rich. Season to taste.','Cook brown rice according to packet instructions.','Serve chilli over rice with a dollop of Greek yogurt instead of soured cream. Scatter coriander if using.','Batch cook: doubles well. Cool and freeze in portions for up to 3 months.']},
+  {n:'Fajitas',y:true,l:'Chicken breast, peppers and onions. Wholemeal wraps (2 max). Salsa and small guacamole.',k:480,t:'Wholemeal wraps make a real difference to fibre and fullness.',
+   ing:['2 chicken breasts, cut into strips','2 peppers (mixed colours), sliced','1 red onion, sliced','2 tsp smoked paprika','1 tsp cumin','Half tsp garlic powder','Half tsp chilli powder','Juice of 1 lime','4 wholemeal wraps','For the guacamole: 1 ripe avocado, juice of half a lime, pinch of salt','Jarred salsa (look for one with no added sugar)','Salt, pepper, olive oil'],
+   rec:['Mix paprika, cumin, garlic powder, chilli, lime juice and a little oil to make a marinade.','Toss chicken strips in the marinade. Leave 10 min if you have time.','Heat a griddle or frying pan until very hot. Cook chicken strips 4-5 min until charred and cooked through. Remove.','In the same pan, cook peppers and onion on high heat for 5-6 min until softened and slightly charred.','Make guacamole: mash avocado with lime juice and salt. Keep it simple.','Warm the wholemeal wraps in a dry pan or microwave.','Load up each wrap with chicken, peppers and onion, salsa and a spoonful of guacamole. Two wraps is plenty - the filling is generous.']},
+  {n:'Sausage, mash and beans',y:true,l:'97% meat sausages. Mash with butter and milk. Reduced-sugar beans. Steamed greens.',k:510,t:'Higher cal - keep afternoon snack to fruit only today.',
+   ing:['6 good quality 97% pork sausages (look for over 90% meat)','400g floury potatoes, peeled and cubed','Splash of semi-skimmed milk','Small knob of butter (1 tsp)','1 tin reduced-sugar baked beans','200g steamed greens (kale, broccoli or green beans)','Salt, pepper, olive oil'],
+   rec:['Preheat oven to 200C. Place sausages on a baking tray and cook for 25-30 min, turning halfway, until golden brown.','Boil potatoes until completely tender, about 15-20 min.','Drain well and leave to steam dry for 2 min - this is important for fluffy mash.','Mash with a splash of milk and a small knob of butter. Season generously. Do not add cream.','Heat beans in a small saucepan over medium heat until piping hot.','Steam greens for 3-4 min until just tender.','Serve sausages alongside a generous pile of mash, beans and greens.']},
+  {n:'Cajun chicken rice bowl',y:true,l:'Chicken breast, Cajun seasoning, baked. Brown rice, black beans, corn, quarter avocado, salsa.',k:490,t:'Perfect run day dinner - protein, carbs and healthy fats.',
+   ing:['2 chicken breasts','2 tsp Cajun seasoning (shop bought or mix: 1 tsp smoked paprika, half tsp each cumin, garlic powder, onion powder, oregano, cayenne)','150g brown rice (dry weight for 2)','1 tin black beans, drained and rinsed','1 tin sweetcorn, drained','1 ripe avocado, halved','Jarred salsa','Juice of 1 lime','Salt, olive oil','Fresh coriander (optional)'],
+   rec:['Cook brown rice according to packet instructions.','Rub chicken breasts with Cajun seasoning, a little oil and salt. Leave to marinate 10 min if possible.','Place on a baking tray and bake at 200C for 22-25 min until cooked through. Rest 5 min then slice.','Warm black beans in a small pan with a pinch of cumin and salt.','Warm sweetcorn in the same pan.','Build your bowls: rice as the base, then beans, corn and sliced chicken arranged on top.','Add half an avocado per person. Spoon over salsa, squeeze over lime. Scatter coriander if using.']},
+  {n:'Sausage and butter bean casserole',y:true,l:'Reduced-fat sausages, butter beans, tomatoes, peppers, paprika, spinach. One slice sourdough.',k:470,t:'Butter beans are incredibly filling for the calories.',
+   ing:['6 good quality reduced-fat sausages','1 tin butter beans, drained','1 tin chopped tomatoes','1 red pepper, diced','1 yellow pepper, diced','1 onion, diced','2 garlic cloves, minced','1 tsp smoked paprika','Half tsp dried thyme','100ml chicken stock (low salt)','100g spinach','1 tsp Worcestershire sauce','Salt, pepper, olive oil','2 slices sourdough bread to serve'],
+   rec:['Brown sausages in a casserole dish or large pan until golden all over. Remove and slice into thirds.','In the same pan soften onion, peppers and garlic for 6 min.','Add smoked paprika and thyme, stir 1 min.','Tip in chopped tomatoes, stock and Worcestershire sauce. Stir well.','Return the sausage pieces and add butter beans. Season.','Simmer on low heat for 20-25 min until sauce has thickened.','Stir through spinach until just wilted.','Serve with one slice of toasted sourdough to mop up the sauce.']},
+  {n:'Pasta bake',y:true,l:'Wholemeal pasta (60g dry per person), turkey or chicken mince, passata, reduced-fat cheese. Hidden veg.',k:500,t:'Wholemeal pasta and sensible portion are the key swaps.',
+   ing:['120g wholemeal penne or rigatoni (dry weight for 2)','300g turkey or chicken mince','1 tin passata (400g)','1 onion, diced','2 garlic cloves, minced','1 courgette, diced small','1 red pepper, diced small','1 tsp dried oregano','1 tsp dried basil','50g reduced-fat cheddar or mozzarella, grated','Salt, pepper, olive oil'],
+   rec:['Cook wholemeal pasta for 2 min less than packet instructions (it will finish cooking in the oven). Drain.','Brown the turkey or chicken mince in a pan, breaking it up well. Drain any liquid.','Soften onion and garlic for 5 min. Add courgette and pepper, cook 3 min more.','Add the mince back to the pan with passata, oregano, basil, salt and pepper. Simmer 10 min.','Mix in the par-cooked pasta.','Pour into a baking dish. Top with grated cheese.','Bake at 190C for 20-25 min until the cheese is melted and golden.']},
+  {n:'Sticky beef, green beans and rice',y:true,l:'Lean beef strips, reduced-sugar sticky sauce. Plenty of green beans. Rice kept to 60g dry.',k:470,t:'White rice is fine here - the portion is sensible.',
+   ing:['300g lean beef strips (sirloin or rump, fat trimmed)','200g green beans, trimmed','150g white rice (dry weight for 2 - keep it to 75g per person)','For the sauce: 3 tbsp reduced-salt soy sauce, 1 tbsp honey, 1 tsp sesame oil, 2 garlic cloves minced, 2cm ginger grated, 1 tsp cornflour mixed with 1 tbsp water','1 tbsp vegetable oil','Spring onions and sesame seeds to finish'],
+   rec:['Cook rice according to packet instructions, keeping the portion to 75g dry weight per person.','Mix all sauce ingredients together in a small bowl.','Blanch green beans in boiling water for 3 min. Drain and set aside.','Heat a wok or frying pan until very hot. Add oil.','Cook beef strips in a single layer - do not overcrowd. Cook 1-2 min per side for medium. Do in batches if needed.','Remove beef, pour sauce into the hot wok and let it bubble and thicken for 1 min.','Return beef to the wok with the green beans. Toss to coat in sauce.','Serve over rice. Finish with sliced spring onions and sesame seeds.']},
+  {n:'Greek chicken traybake',y:false,l:'Chicken thighs (skin off), cherry tomatoes, courgette, red onion, olives, lemon and oregano.',k:440,t:'Almost no prep - just throw it in the oven.',
+   ing:['4 chicken thighs, skin removed, bone in','200g cherry tomatoes','2 courgettes, cut into chunks','1 red onion, cut into wedges','50g pitted Kalamata olives','2 lemons (1 zested and juiced, 1 sliced)','3 garlic cloves, minced','1 tbsp dried oregano','2 tbsp olive oil','Salt, pepper','Optional: 200g brown rice or pitta to serve'],
+   rec:['Preheat oven to 200C.','In a large bowl mix olive oil, lemon zest, lemon juice, garlic, oregano, salt and pepper.','Add chicken thighs and all the vegetables. Toss everything well to coat.','Spread out in a large baking tray in a single layer. Tuck in lemon slices.','Roast for 40-45 min until chicken is cooked through and vegetables are tender and slightly caramelised.','Scatter olives over in the last 10 min.','Serve as is or with a small portion of brown rice or a warm pitta.']},
+  {n:'Teriyaki salmon and edamame rice',y:false,l:'Salmon fillet, reduced-sugar teriyaki glaze, brown rice with edamame. Steamed pak choi.',k:480,t:'Brilliant omega-3 recovery dinner.',
+   ing:['2 salmon fillets (130-150g each)','For the teriyaki glaze: 2 tbsp reduced-salt soy sauce, 1 tbsp honey, 1 tsp sesame oil, 1 tsp rice vinegar, 1 tsp fresh ginger grated','150g brown rice (dry weight for 2)','100g frozen edamame beans, defrosted','2 heads pak choi, halved','Sesame seeds and spring onions to serve'],
+   rec:['Cook brown rice according to packet instructions. Stir through edamame in the last 2 min.','Mix all teriyaki glaze ingredients in a small bowl.','Heat a non-stick pan or griddle over medium-high heat. Add a little oil.','Place salmon skin-side up. Cook 3 min. Flip over.','Pour glaze over the salmon. Cook 2-3 min more, spooning glaze over the fish as it cooks and caramelises.','Steam pak choi alongside for 3-4 min until just tender.','Serve salmon over edamame rice with pak choi. Spoon any remaining glaze from the pan over the top. Scatter sesame seeds and spring onions.']},
+  {n:'Turkey meatballs and courgette spaghetti',y:false,l:'Lean turkey meatballs, tomato sauce, spiralised courgette plus small wholemeal spaghetti.',k:420,t:'Courgette noodles bulk the plate for almost no calories.',
+   ing:['For the meatballs: 300g lean turkey mince, 1 garlic clove minced, 1 tsp dried oregano, 2 tbsp breadcrumbs, 1 egg yolk, salt and pepper','For the sauce: 1 tin chopped tomatoes, 1 onion diced, 2 garlic cloves, 1 tsp oregano, pinch of sugar, salt','2 courgettes, spiralised (or use a peeler to make ribbons)','80g wholemeal spaghetti (dry weight for 2)','Fresh basil and parmesan shavings to serve (optional, small amount)'],
+   rec:['Mix turkey mince with garlic, oregano, breadcrumbs, egg yolk, salt and pepper. Roll into 16 small balls.','Brown meatballs in a pan with a little oil, turning to colour all over. Set aside.','Make sauce: soften onion and garlic 5 min, add chopped tomatoes, oregano, pinch of sugar and salt. Simmer 10 min.','Return meatballs to the sauce. Simmer gently 10 min until cooked through.','Cook wholemeal spaghetti according to packet instructions.','Briefly toss courgette spirals in the hot pasta water for 30 seconds or eat raw - both work well.','Serve meatballs and sauce over a mix of spaghetti and courgette noodles. A little parmesan goes a long way.']},
+  {n:'Prawn and chorizo paella',y:false,l:'King prawns, small chorizo, brown rice, peppers, tomatoes, saffron. No cream.',k:490,t:'Feels like a treat but fits the plan well.',
+   ing:['200g raw king prawns, peeled','60g chorizo, diced small (a little goes a long way for flavour)','150g paella or risotto rice (or use regular white rice)','1 red pepper, diced','1 tin chopped tomatoes','1 onion, diced','3 garlic cloves, minced','400ml chicken stock (low salt)','Pinch of saffron (or 1 tsp turmeric as a budget swap)','1 tsp smoked paprika','Salt, pepper, olive oil','Lemon wedges and flat-leaf parsley to serve'],
+   rec:['Infuse saffron in 2 tbsp warm water for 5 min.','Brown chorizo in a large, wide pan over medium heat until it releases its oils. Remove and set aside.','In the same pan soften onion and peppers for 6 min. Add garlic and paprika, stir 1 min.','Add rice and stir to coat in the flavoured oil for 1 min.','Pour in chopped tomatoes, stock and saffron water. Season. Stir once, then do not stir again.','Simmer on medium-low heat for 18-20 min until rice has absorbed most of the liquid.','Nestle prawns and chorizo into the rice. Cover with foil and cook 4-5 min more until prawns are pink.','Serve straight from the pan with lemon wedges and fresh parsley.']},
+  {n:'Spiced lentil and spinach dahl',y:false,l:'Red lentils, spinach, tomatoes, onion, garlic, cumin, turmeric. Small brown rice or chapati.',k:400,t:'High-fibre vegetarian batch cook. Great for rest days.',
+   ing:['200g dried red lentils, rinsed','1 tin chopped tomatoes','1 onion, diced','3 garlic cloves, minced','2cm ginger, grated','2 tsp cumin','1 tsp turmeric','1 tsp garam masala','Half tsp chilli powder (adjust to taste)','500ml vegetable stock (low salt)','150g spinach','Juice of half a lemon','Salt, oil','150g brown rice (dry weight for 2) or 2 chapatis to serve','Plain Greek yogurt to serve'],
+   rec:['Heat oil in a large pan. Soften onion for 6 min. Add garlic and ginger, cook 2 min.','Add cumin, turmeric, garam masala and chilli. Stir 1 min until fragrant.','Tip in lentils and stir to coat in the spices.','Pour in chopped tomatoes and stock. Stir well. Bring to a boil then reduce to a gentle simmer.','Cook uncovered for 20-25 min, stirring occasionally, until lentils are completely soft and dahl has thickened.','Stir through spinach until wilted. Add lemon juice. Adjust seasoning.','Serve over brown rice or with chapati and a dollop of Greek yogurt.','Batch cook: doubles easily, freezes very well.']},
+  {n:'Chicken and vegetable soup',y:false,l:'Chicken breast, carrots, celery, leek, cannellini beans, low-salt stock. Seeded bread.',k:370,t:'Lowest-cal dinner - ideal for rest days.',
+   ing:['2 chicken breasts','2 carrots, diced','3 celery sticks, diced','1 leek, sliced','1 tin cannellini beans, drained','1.2 litres chicken stock (low salt)','2 garlic cloves, minced','1 tsp dried thyme','1 bay leaf','Salt, pepper','2 slices seeded bread to serve','Fresh parsley (optional)'],
+   rec:['Place chicken breasts in a large pot. Cover with the stock. Add bay leaf and bring to a gentle simmer.','Poach chicken for 15-18 min until cooked through. Remove and set aside to cool slightly.','Add carrots, celery, leek, garlic and thyme to the stock. Simmer 15 min until vegetables are tender.','Shred the cooked chicken using two forks and return to the pot.','Add cannellini beans and simmer 5 min more to warm through.','Season well. Remove bay leaf.','Serve in deep bowls with a slice of toasted seeded bread and fresh parsley.','Batch cook: makes 4 portions. Keeps in the fridge for 4 days or freezes well.']},
+  {n:'Baked cod, roasted veg and quinoa',y:false,l:'Cod fillet (140g per person), lemon and herbs, roasted courgette, peppers, tomatoes, quinoa (60g dry).',k:430,t:'Clean and light - perfect for a tempo run evening.',
+   ing:['2 cod fillets (140g each)','2 courgettes, cut into chunks','2 peppers, diced','200g cherry tomatoes','1 red onion, cut into wedges','Zest and juice of 1 lemon','2 garlic cloves, minced','1 tsp dried oregano or thyme','120g quinoa (dry weight for 2)','240ml vegetable stock (low salt)','Olive oil, salt, pepper','Fresh parsley to finish'],
+   rec:['Preheat oven to 200C.','Toss courgette, peppers, tomatoes and onion in olive oil, garlic, oregano, salt and pepper. Spread on a large baking tray.','Roast vegetables for 20 min.','Rinse quinoa. Bring stock to a boil, add quinoa, reduce heat, cover and simmer 12-15 min until water is absorbed and quinoa has a little tail. Fluff with a fork.','Place cod fillets on top of the roasted vegetables. Season fish with lemon zest, a drizzle of oil, salt and pepper.','Return to oven and bake 12-14 min until cod flakes easily and is opaque throughout.','Squeeze lemon juice over everything. Scatter parsley.','Serve cod and vegetables over quinoa.']}
+];
+
+function getDinnerData(i){var e=dEdit[i];if(!e) return DDEF[i];var r={};for(var k in DDEF[i]) r[k]=DDEF[i][k];for(var k in e) r[k]=e[k];return r;}
+var SCHED=[[0,6,1,3,4,8,2],[5,13,7,9,14,11,15],[10,16,6,0,4,1,17],[8,2,5,13,14,3,18],[7,15,11,6,17,10,4],[1,9,0,16,14,8,18],[3,13,6,5,4,11,15],[10,2,7,0,17,1,16],[8,15,5,9,14,3,18],[6,16,11,13,4,10,17],[1,3,0,2,18,8,15],[5,9,7,16,14,11,13]];
+function getDinner(w,d){return getDinnerData(SCHED[w-1][d]);}
+function getDIdx(w,d){return SCHED[w-1][d];}
+var SNACKS={easy:{t:'Pre-run snack',n:'Banana + 15g almonds (60-90 min before)',k:165},tempo:{t:'Pre-run snack',n:'Banana or toast with honey (90 min before)',k:150},long:{t:'Pre-run snack',n:'Banana + rice cake (60 min before)',k:180},race:{t:'Pre-run snack',n:'Banana + toast with honey (90 min before)',k:185},gym:{t:'Pre-gym snack',n:'Apple + 1 tbsp peanut butter',k:160},rest:{t:'Afternoon snack',n:'Handful of mixed nuts + herbal tea',k:120}};
+var MACROS={easy:{p:{g:130,p:79},c:{g:165,p:83},f:{g:52,p:70}},tempo:{p:{g:132,p:80},c:{g:170,p:85},f:{g:52,p:70}},long:{p:{g:135,p:82},c:{g:178,p:89},f:{g:50,p:67}},race:{p:{g:135,p:82},c:{g:175,p:88},f:{g:50,p:67}},gym:{p:{g:140,p:85},c:{g:142,p:71},f:{g:55,p:73}},rest:{p:{g:128,p:78},c:{g:115,p:58},f:{g:50,p:67}}};
+var TIPS={easy:'<strong>Easy run day:</strong> Keep this genuinely easy. Sub-6:30/km means you are going too hard. Save effort for Wednesday tempo and Saturday intervals.',tempo:'<strong>Tempo run day:</strong> Most important session for breaking 60 min. Sustained threshold effort raises your lactate ceiling.',long:'<strong>Interval day:</strong> Max effort for hard reps, full rest between. Do not shorten the recovery.',race:'<strong>Race pace day:</strong> This is what sub-60 feels like. Uncomfortable now - controlled by race day.',gym:'<strong>Gym day:</strong> Strong glutes and legs equal faster running. Breakfast and lunch already deliver 54g protein.',rest:'<strong>Rest day:</strong> A 20-30 min walk is perfect. Prep your tuna mix for the week.'};
+
+var FOODS=[
+  // ── PROTEINS ──────────────────────────────────────────────────────────────
+  {n:'Chicken breast (100g, cooked)',k:165,cat:'Protein',p:31,c:0,f:4},
+  {n:'Chicken breast (1 fillet ~150g, cooked)',k:248,cat:'Protein',p:47,c:0,f:5},
+  {n:'Chicken thigh (100g, cooked, skin off)',k:180,cat:'Protein',p:26,c:0,f:9},
+  {n:'Salmon fillet (130g)',k:267,cat:'Protein',p:28,c:0,f:17},
+  {n:'Salmon fillet (150g)',k:308,cat:'Protein',p:33,c:0,f:20},
+  {n:'Cod fillet (140g, baked)',k:130,cat:'Protein',p:29,c:0,f:1},
+  {n:'Tuna (100g, tinned in spring water)',k:116,cat:'Protein',p:26,c:0,f:1},
+  {n:'King prawns (100g, raw)',k:82,cat:'Protein',p:18,c:0,f:1},
+  {n:'King prawns (150g, raw)',k:123,cat:'Protein',p:27,c:0,f:2},
+  {n:'Lean beef mince 5% fat (100g, cooked)',k:175,cat:'Protein',p:28,c:0,f:7},
+  {n:'Lean beef strips / sirloin (100g)',k:158,cat:'Protein',p:26,c:0,f:6},
+  {n:'Turkey mince (100g, cooked)',k:145,cat:'Protein',p:29,c:0,f:3},
+  {n:'Pork sausages 97% meat (1 sausage ~50g)',k:95,cat:'Protein',p:9,c:1,f:6},
+  {n:'Chorizo (30g)',k:120,cat:'Protein',p:6,c:1,f:10},
+  {n:'Eggs (1 large)',k:78,cat:'Protein',p:6,c:0,f:5},
+  {n:'Eggs (2 large, scrambled)',k:180,cat:'Protein',p:12,c:1,f:13},
+  // ── CARBOHYDRATES ─────────────────────────────────────────────────────────
+  {n:'Brown rice (60g dry weight)',k:213,cat:'Carbs',p:5,c:44,f:2},
+  {n:'Brown rice (75g dry weight)',k:266,cat:'Carbs',p:6,c:55,f:2},
+  {n:'Brown rice (150g cooked)',k:165,cat:'Carbs',p:4,c:34,f:1},
+  {n:'White rice (60g dry weight)',k:216,cat:'Carbs',p:4,c:48,f:1},
+  {n:'White rice (75g dry weight)',k:270,cat:'Carbs',p:5,c:60,f:1},
+  {n:'Wholemeal pasta (60g dry)',k:193,cat:'Carbs',p:7,c:37,f:1},
+  {n:'Wholemeal pasta (80g dry)',k:258,cat:'Carbs',p:10,c:49,f:2},
+  {n:'Lasagne sheets (4 sheets ~80g)',k:272,cat:'Carbs',p:9,c:54,f:2},
+  {n:'Paella/risotto rice (75g dry)',k:266,cat:'Carbs',p:5,c:59,f:1},
+  {n:'Quinoa (60g dry)',k:216,cat:'Carbs',p:8,c:37,f:4},
+  {n:'Egg noodles (75g dry)',k:267,cat:'Carbs',p:9,c:52,f:3},
+  {n:'Sweet potato (150g, baked)',k:129,cat:'Carbs',p:2,c:30,f:0},
+  {n:'Potato (150g, boiled)',k:117,cat:'Carbs',p:3,c:26,f:0},
+  {n:'Potato (200g, boiled)',k:156,cat:'Carbs',p:4,c:35,f:0},
+  {n:'Sourdough bread (1 slice ~45g)',k:112,cat:'Carbs',p:4,c:22,f:1},
+  {n:'Seeded bread (2 slices ~70g)',k:175,cat:'Carbs',p:6,c:30,f:4},
+  {n:'Wholemeal wrap (1 large)',k:175,cat:'Carbs',p:5,c:32,f:4},
+  {n:'Chapati (1)',k:145,cat:'Carbs',p:4,c:28,f:3},
+  {n:'Pitta bread (1 wholemeal)',k:149,cat:'Carbs',p:6,c:28,f:2},
+  {n:'Banana (1 medium)',k:90,cat:'Carbs',p:1,c:23,f:0},
+  {n:'Apple (1 medium)',k:72,cat:'Carbs',p:0,c:19,f:0},
+  {n:'Oats (50g dry)',k:187,cat:'Carbs',p:6,c:32,f:4},
+  // ── DAIRY ─────────────────────────────────────────────────────────────────
+  {n:'Greek yogurt (180g)',k:108,cat:'Dairy',p:18,c:5,f:2},
+  {n:'Greek yogurt full fat (200g)',k:166,cat:'Dairy',p:16,c:8,f:9},
+  {n:'Greek yogurt (1 tbsp, as topping)',k:18,cat:'Dairy',p:2,c:1,f:1},
+  {n:'Granola (25g)',k:115,cat:'Dairy',p:3,c:17,f:4},
+  {n:'Semi-skimmed milk (200ml)',k:94,cat:'Dairy',p:7,c:10,f:3},
+  {n:'Reduced-fat cheddar (30g)',k:90,cat:'Dairy',p:8,c:0,f:6},
+  {n:'Reduced-fat mozzarella (30g)',k:72,cat:'Dairy',p:7,c:0,f:4},
+  // ── LEGUMES ───────────────────────────────────────────────────────────────
+  {n:'Kidney beans, tinned (100g drained)',k:100,cat:'Legumes',p:7,c:17,f:1},
+  {n:'Kidney beans, tinned (half tin ~130g drained)',k:130,cat:'Legumes',p:9,c:22,f:1},
+  {n:'Butter beans, tinned (100g drained)',k:103,cat:'Legumes',p:7,c:18,f:1},
+  {n:'Butter beans, tinned (full tin ~240g drained)',k:247,cat:'Legumes',p:17,c:43,f:2},
+  {n:'Cannellini beans, tinned (100g drained)',k:97,cat:'Legumes',p:7,c:17,f:1},
+  {n:'Black beans, tinned (100g drained)',k:132,cat:'Legumes',p:9,c:24,f:1},
+  {n:'Red lentils (50g dry)',k:168,cat:'Legumes',p:12,c:28,f:1},
+  {n:'Red lentils (100g dry)',k:337,cat:'Legumes',p:24,c:57,f:1},
+  {n:'Chickpeas, tinned (80g drained)',k:121,cat:'Legumes',p:7,c:18,f:2},
+  {n:'Edamame beans (100g)',k:121,cat:'Legumes',p:11,c:9,f:5},
+  {n:'Baked beans reduced sugar (half tin ~200g)',k:154,cat:'Legumes',p:10,c:25,f:1},
+  // ── VEGETABLES ────────────────────────────────────────────────────────────
+  {n:'Courgette (1 medium ~200g)',k:34,cat:'Veg',p:3,c:5,f:0},
+  {n:'Red pepper (1 whole)',k:31,cat:'Veg',p:1,c:7,f:0},
+  {n:'Mixed peppers (2 whole)',k:62,cat:'Veg',p:2,c:14,f:0},
+  {n:'Onion (1 medium)',k:40,cat:'Veg',p:1,c:9,f:0},
+  {n:'Red onion (1 medium)',k:40,cat:'Veg',p:1,c:9,f:0},
+  {n:'Cherry tomatoes (200g)',k:36,cat:'Veg',p:2,c:7,f:0},
+  {n:'Tinned chopped tomatoes (400g)',k:72,cat:'Veg',p:4,c:14,f:0},
+  {n:'Passata (400g)',k:100,cat:'Veg',p:5,c:18,f:1},
+  {n:'Spinach (100g raw)',k:23,cat:'Veg',p:3,c:1,f:0},
+  {n:'Spinach (large handful ~40g)',k:9,cat:'Veg',p:1,c:1,f:0},
+  {n:'Broccoli (150g steamed)',k:51,cat:'Veg',p:5,c:5,f:1},
+  {n:'Green beans (100g steamed)',k:31,cat:'Veg',p:2,c:7,f:0},
+  {n:'Sugar snap peas (100g)',k:42,cat:'Veg',p:3,c:8,f:0},
+  {n:'Pak choi (1 head ~150g)',k:21,cat:'Veg',p:2,c:3,f:0},
+  {n:'Carrot (1 medium)',k:35,cat:'Veg',p:1,c:8,f:0},
+  {n:'Sweetcorn, tinned (100g drained)',k:98,cat:'Veg',p:3,c:20,f:1},
+  {n:'Avocado (half)',k:120,cat:'Veg',p:2,c:2,f:11},
+  {n:'Mixed salad (large bowl ~80g)',k:20,cat:'Veg',p:1,c:3,f:0},
+  {n:'Cauliflower (200g)',k:50,cat:'Veg',p:4,c:8,f:1},
+  {n:'Leek (1 medium)',k:30,cat:'Veg',p:2,c:6,f:0},
+  {n:'Celery (2 sticks)',k:12,cat:'Veg',p:1,c:2,f:0},
+  // ── FATS ──────────────────────────────────────────────────────────────────
+  {n:'Olive oil (1 tbsp)',k:119,cat:'Fats',p:0,c:0,f:14},
+  {n:'Olive oil (1 tsp)',k:40,cat:'Fats',p:0,c:0,f:5},
+  {n:'Peanut butter (1 tbsp)',k:94,cat:'Fats',p:4,c:3,f:8},
+  {n:'Almonds (15g, small handful)',k:87,cat:'Fats',p:3,c:2,f:8},
+  {n:'Mixed nuts (small handful ~25g)',k:153,cat:'Fats',p:4,c:5,f:13},
+  {n:'Walnuts (small handful ~25g)',k:164,cat:'Fats',p:4,c:3,f:16},
+  {n:'Chia seeds (1 tbsp ~10g)',k:49,cat:'Fats',p:2,c:4,f:3},
+  {n:'Light mayo (1 tbsp)',k:46,cat:'Fats',p:0,c:2,f:4},
+  {n:'Reduced-salt soy sauce (1 tbsp)',k:9,cat:'Fats',p:1,c:1,f:0},
+  {n:'Honey (1 tsp)',k:21,cat:'Fats',p:0,c:6,f:0},
+  {n:'Salsa, jarred (2 tbsp)',k:15,cat:'Fats',p:0,c:3,f:0},
+  // ── YOUR DINNERS ──────────────────────────────────────────────────────────
+  {n:'Lasagne (1 portion, lightened)',k:520,cat:'Your dinners',p:38,c:42,f:15},
+  {n:'Sweet and sour chicken with brown rice',k:480,cat:'Your dinners',p:38,c:55,f:8},
+  {n:'Fish cakes x2 with salad',k:420,cat:'Your dinners',p:32,c:35,f:14},
+  {n:'Cottage pie (1 portion, lightened)',k:490,cat:'Your dinners',p:40,c:45,f:12},
+  {n:'Stir fry with noodles',k:400,cat:'Your dinners',p:35,c:40,f:10},
+  {n:'Chilli con carne with brown rice',k:460,cat:'Your dinners',p:36,c:50,f:10},
+  {n:'Fajitas x2 wraps with chicken',k:480,cat:'Your dinners',p:36,c:48,f:14},
+  {n:'Sausage, mash and beans',k:510,cat:'Your dinners',p:28,c:52,f:18},
+  {n:'Cajun chicken rice bowl',k:490,cat:'Your dinners',p:42,c:52,f:12},
+  {n:'Sausage and butter bean casserole',k:470,cat:'Your dinners',p:30,c:44,f:16},
+  {n:'Pasta bake (1 portion, lightened)',k:500,cat:'Your dinners',p:38,c:55,f:12},
+  {n:'Sticky beef, green beans and rice',k:470,cat:'Your dinners',p:38,c:48,f:12},
+  {n:'Greek chicken traybake',k:440,cat:'Your dinners',p:40,c:20,f:18},
+  {n:'Teriyaki salmon and edamame rice',k:480,cat:'Your dinners',p:38,c:45,f:16},
+  {n:'Turkey meatballs and courgette spaghetti',k:420,cat:'Your dinners',p:38,c:32,f:10},
+  {n:'Prawn and chorizo paella',k:490,cat:'Your dinners',p:34,c:55,f:12},
+  {n:'Spiced lentil and spinach dahl',k:400,cat:'Your dinners',p:22,c:58,f:8},
+  {n:'Chicken and vegetable soup with bread',k:370,cat:'Your dinners',p:32,c:38,f:6},
+  {n:'Baked cod, roasted veg and quinoa',k:430,cat:'Your dinners',p:38,c:42,f:10},
+  // ── YOUR MEALS ────────────────────────────────────────────────────────────
+  {n:'Greek yogurt, granola and berries (breakfast)',k:340,cat:'Your meals',p:22,c:42,f:8},
+  {n:'Tuna and sweetcorn sandwich on seeded bread (lunch)',k:380,cat:'Your meals',p:32,c:38,f:8},
+  {n:'Banana and 15g almonds (pre-run snack)',k:165,cat:'Your meals',p:4,c:25,f:8},
+  {n:'Apple and 1 tbsp peanut butter (pre-gym snack)',k:160,cat:'Your meals',p:4,c:22,f:8},
+  {n:'Handful of mixed nuts and herbal tea (snack)',k:120,cat:'Your meals',p:4,c:5,f:10},
+  {n:'Toast with honey (pre-run snack)',k:150,cat:'Your meals',p:4,c:30,f:2},
+  {n:'Banana and rice cake (pre-run snack)',k:180,cat:'Your meals',p:2,c:40,f:1}
+];
+
+var SESS={
+  easy:{title:'Easy run',cls:'easy',bc:'sbe',bl:'Easy',det:function(w){return w<=4?'30-35 min easy continuous run at conversational pace':w<=8?'35-40 min easy run with 4x20 sec strides at the end':'30 min easy run with stride outs at the end';},pace:function(w){return w<=4?'6:30-7:00/km':w<=8?'6:20-6:50/km':'6:10-6:40/km';},note:'If you cannot hold a full conversation, slow down.'},
+  tempo:{title:'Tempo run',cls:'tempo',bc:'sbt',bl:'Tempo',det:function(w){return w<=4?'5 min warm-up jog, 15 min at threshold, 5 min cool-down':w<=8?'5 min warm-up jog, 20 min at race pace, 5 min cool-down':'5 min warm-up, 2x12 min at race pace / 2 min jog, 5 min cool-down';},pace:function(w){return w<=4?'5:45-6:05/km':w<=8?'5:55-6:05/km':'5:55-5:59/km';},note:function(w){return w<=4?'Comfortably hard - not all-out.':'Hold race-pace effort. Can only say 3-4 words.';}},
+  long:{title:'Intervals and long run',cls:'intvl',bc:'sbi',bl:'Intervals',det:function(w){return w<=2?'25 min easy then 4x1 min hard / 2 min easy':w<=4?'6x1 min hard / 90 sec easy, then 15 min cool-down':w<=6?'5x2 min hard / 2 min easy with 10 min warm-up and cool-down':w<=8?'4x3 min hard / 3 min easy with 10 min warm-up and cool-down':'45-50 min long run, last 10 min at tempo effort';},pace:function(w){return w<=4?'5:10-5:30/km on hard reps':w<=8?'5:10-5:25/km on hard reps':'6:30/km easy, 5:55/km for final 10 min';},note:function(w){return w<=8?'Full recovery between reps - quality over quantity.':'Fast finish long run - teaches legs to run fast when tired.';}},
+  race:{title:'Race pace run',cls:'race',bc:'sbr',bl:'Race pace',det:function(w){return w<=10?'10 min warm-up, 25 min at 5:55-5:59/km, 10 min cool-down':w<=11?'10 min warm-up, 30 min at race pace, 10 min cool-down':'15 min easy taper jog only - rest up!';},pace:function(w){return w===12?'Easy taper 6:30+ /km':'5:55-5:59/km';},note:function(w){return w===12?'Taper week. Trust the training.':'Sub-60 practice. Uncomfortable now - controlled by race day.';}},
+  gym:{title:'Gym session',cls:'gym',bc:'sbg',bl:'Gym',det:function(w,d){var split=d===1?'Legs day':'Whole body day';return split+' - '+(w<=4?'3 sets x 8-10 reps. Tap below to view your exercises.':w<=8?'3-4 sets x 8-12 reps. Tap below to view your exercises.':'Maintenance - 3 sets x 8 reps. Tap below to view your exercises.');},pace:function(){return null;},note:'Strong glutes and legs equal faster running.'},
+  rest:{title:'Rest and recovery',cls:'rest',bc:'sbx',bl:'Rest',det:function(){return '20-30 min walk or light yoga. Foam roll calves, quads, IT band.';},pace:function(){return null;},note:'Recovery is where fitness is built.'}
+};
+var RPLAN=[
+  {w:1,ph:'Base Building',pc:'p1',focus:'Get comfortable with 3 different session types. Keep easy runs genuinely easy.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'Run for 30 minutes at a comfortable, conversational pace.',p:'6:30-7:00/km'},{t:'If you cannot speak in full sentences, slow down.',p:null},{t:'Finish with 5 minutes of easy walking.',p:null}]},
+    {type:'Wednesday - Tempo run',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:30-7:00/km'},{t:'15 min at tempo pace. Should feel comfortably hard.',p:'5:45-6:05/km'},{t:'5 min easy cool-down jog.',p:'6:30-7:00/km'}]},
+    {type:'Saturday - Intervals',badge:'si',dotc:'var(--rd)',steps:[{t:'25 min easy run to warm up.',p:'6:30-7:00/km'},{t:'4x1 min hard effort with 2 min easy jog recovery between each.',p:'5:10-5:30/km hard, 6:30/km recovery'},{t:'Cool down with easy walking.',p:null}]}
+  ]},
+  {w:2,ph:'Base Building',pc:'p1',focus:'Notice your pace zones on the Garmin. Intervals should feel hard but controlled.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'Run for 32 minutes at easy conversational pace.',p:'6:30-7:00/km'},{t:'Fully relaxed - this is a recovery run.',p:null}]},
+    {type:'Wednesday - Tempo run',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:30-7:00/km'},{t:'15 min at tempo pace. Focus on holding the effort steady.',p:'5:45-6:05/km'},{t:'5 min easy cool-down jog.',p:'6:30-7:00/km'}]},
+    {type:'Saturday - Intervals',badge:'si',dotc:'var(--rd)',steps:[{t:'6x1 min hard effort with 90 sec easy jog between each.',p:'5:10-5:30/km hard, 6:30/km recovery'},{t:'10 min easy cool-down run.',p:'6:30-7:00/km'}]}
+  ]},
+  {w:3,ph:'Base Building',pc:'p1',focus:'Tempo run is getting longer. Feel the improvement since week 1.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'Run for 35 minutes at easy conversational pace.',p:'6:30-7:00/km'}]},
+    {type:'Wednesday - Tempo run',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:30-7:00/km'},{t:'18 min at tempo pace. Hold the pace for the full 18 min.',p:'5:45-6:05/km'},{t:'5 min easy cool-down jog.',p:'6:30-7:00/km'}]},
+    {type:'Saturday - Intervals',badge:'si',dotc:'var(--rd)',steps:[{t:'6x1 min hard effort with 90 sec easy jog between each.',p:'5:10-5:30/km hard, 6:30/km recovery'},{t:'12 min easy cool-down run.',p:'6:30-7:00/km'}]}
+  ]},
+  {w:4,ph:'Base Building',pc:'p1',focus:'End of base phase. 20 min continuous tempo is your first real milestone.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'Run for 35 minutes at easy pace.',p:'6:30-7:00/km'}]},
+    {type:'Wednesday - Tempo run',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:30-7:00/km'},{t:'20 min continuous at tempo pace. A real milestone.',p:'5:45-6:05/km'},{t:'5 min easy cool-down jog.',p:'6:30-7:00/km'}]},
+    {type:'Saturday - Intervals',badge:'si',dotc:'var(--rd)',steps:[{t:'6x1 min hard effort with 90 sec easy jog between each.',p:'5:10-5:30/km hard, 6:30/km recovery'},{t:'15 min easy cool-down run.',p:'6:30-7:00/km'}]}
+  ]},
+  {w:5,ph:'Speed Development',pc:'p2',focus:'First taste of race pace. Log exactly how it feels - this is your reference point.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'38 min easy run.',p:'6:20-6:50/km'},{t:'Finish with 4x20 sec strides - quick and light but controlled.',p:'5:00-5:20/km on strides'}]},
+    {type:'Wednesday - Tempo at race pace',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:20-6:50/km'},{t:'20 min at race pace. This is what sub-60 feels like.',p:'5:55-5:59/km'},{t:'5 min easy cool-down jog.',p:'6:20-6:50/km'}]},
+    {type:'Saturday - Intervals',badge:'si',dotc:'var(--rd)',steps:[{t:'10 min easy warm-up jog.',p:'6:20-6:50/km'},{t:'5x2 min hard effort with 2 min easy jog between each.',p:'5:10-5:25/km hard, 6:30/km recovery'},{t:'10 min easy cool-down jog.',p:'6:20-6:50/km'}]}
+  ]},
+  {w:6,ph:'Speed Development',pc:'p2',focus:'Extending race-pace block. 2 min intervals are building your VO2max.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'38 min easy run with 4x20 sec strides at the end.',p:'6:20-6:50/km easy, 5:00-5:20/km strides'}]},
+    {type:'Wednesday - Tempo at race pace',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:20-6:50/km'},{t:'22 min at race pace.',p:'5:55-5:59/km'},{t:'5 min easy cool-down jog.',p:'6:20-6:50/km'}]},
+    {type:'Saturday - Intervals',badge:'si',dotc:'var(--rd)',steps:[{t:'10 min easy warm-up jog.',p:'6:20-6:50/km'},{t:'5x2 min hard effort with 2 min easy jog between each.',p:'5:10-5:25/km hard, 6:30/km recovery'},{t:'10 min easy cool-down jog.',p:'6:20-6:50/km'}]}
+  ]},
+  {w:7,ph:'Speed Development',pc:'p2',focus:'Split tempo blocks have the same training effect but feel more manageable.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'40 min easy run with 4x20 sec strides at the end.',p:'6:20-6:50/km easy, 5:00-5:20/km strides'}]},
+    {type:'Wednesday - Split tempo',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:20-6:50/km'},{t:'10 min at race pace.',p:'5:55-5:59/km'},{t:'2 min easy jog recovery.',p:'6:30/km'},{t:'10 min at race pace.',p:'5:55-5:59/km'},{t:'5 min easy cool-down jog.',p:'6:20-6:50/km'}]},
+    {type:'Saturday - Intervals',badge:'si',dotc:'var(--rd)',steps:[{t:'10 min easy warm-up jog.',p:'6:20-6:50/km'},{t:'4x3 min hard effort with 3 min easy jog between each.',p:'5:10-5:25/km hard, 6:30/km recovery'},{t:'10 min easy cool-down jog.',p:'6:20-6:50/km'}]}
+  ]},
+  {w:8,ph:'Speed Development',pc:'p2',focus:'24 min total at race pace - your biggest and most important session yet.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'40 min easy run with 4x20 sec strides at the end.',p:'6:20-6:50/km easy, 5:00-5:20/km strides'}]},
+    {type:'Wednesday - Split tempo',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:20-6:50/km'},{t:'12 min at race pace.',p:'5:55-5:59/km'},{t:'2 min easy jog recovery.',p:'6:30/km'},{t:'12 min at race pace.',p:'5:55-5:59/km'},{t:'5 min easy cool-down jog.',p:'6:20-6:50/km'}]},
+    {type:'Saturday - Intervals',badge:'si',dotc:'var(--rd)',steps:[{t:'10 min easy warm-up jog.',p:'6:20-6:50/km'},{t:'4x3 min hard effort with 3 min easy jog between each.',p:'5:10-5:25/km hard, 6:30/km recovery'},{t:'10 min easy cool-down jog.',p:'6:20-6:50/km'}]}
+  ]},
+  {w:9,ph:'Race Sharpening',pc:'p3',focus:'Shorter rest in tempo. Long run has a fast finish to practice running hard when fatigued.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'30 min easy run with 4x20 sec strides at the end.',p:'6:10-6:40/km easy, 5:00/km strides'}]},
+    {type:'Wednesday - Split tempo',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:10-6:40/km'},{t:'12 min at race pace.',p:'5:55-5:59/km'},{t:'90 sec easy jog (shorter recovery than before).',p:'6:30/km'},{t:'12 min at race pace.',p:'5:55-5:59/km'},{t:'5 min easy cool-down jog.',p:'6:10-6:40/km'}]},
+    {type:'Saturday - Long run with fast finish',badge:'si',dotc:'var(--rd)',steps:[{t:'35-40 min at easy long run pace.',p:'6:30-6:50/km'},{t:'Final 10 min at tempo effort - running fast when tired.',p:'5:55-6:05/km'}]}
+  ]},
+  {w:10,ph:'Race Sharpening',pc:'p3',focus:'25 min continuous at race pace - your biggest confidence session.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'30 min easy run with 4x20 sec strides.',p:'6:10-6:40/km easy, 5:00/km strides'}]},
+    {type:'Wednesday - Tempo run',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:10-6:40/km'},{t:'25 min continuous at race pace. If you can hold this, sub-60 is yours.',p:'5:55-5:59/km'},{t:'5 min easy cool-down jog.',p:'6:10-6:40/km'}]},
+    {type:'Saturday - Long run with fast finish',badge:'si',dotc:'var(--rd)',steps:[{t:'36-40 min at easy long run pace.',p:'6:30-6:50/km'},{t:'Final 12 min at tempo effort.',p:'5:55-6:05/km'}]}
+  ]},
+  {w:11,ph:'Race Sharpening',pc:'p3',focus:'Peak week. 30 min at race pace is the hardest session of the entire plan.',sessions:[
+    {type:'Monday - Easy run',badge:'se',dotc:'var(--gn)',steps:[{t:'25 min easy run. Short and relaxed.',p:'6:10-6:40/km'}]},
+    {type:'Wednesday - Tempo run',badge:'st',dotc:'var(--am)',steps:[{t:'5 min easy warm-up jog.',p:'6:10-6:40/km'},{t:'30 min continuous at race pace. Your peak session.',p:'5:55-5:59/km'},{t:'5 min easy cool-down jog.',p:'6:10-6:40/km'}]},
+    {type:'Saturday - Long run with fast finish',badge:'si',dotc:'var(--rd)',steps:[{t:'35-38 min at easy long run pace.',p:'6:30-6:50/km'},{t:'Final 15 min at tempo effort.',p:'5:55-6:05/km'}]}
+  ]},
+  {w:12,ph:'Taper and Race',pc:'p3',focus:'Trust the training. Fresh legs beat tired legs. Less is more this week.',sessions:[
+    {type:'Monday - Easy taper jog',badge:'se',dotc:'var(--gn)',steps:[{t:'15 min very easy jog. Shake out the legs.',p:'6:30-7:00/km'}]},
+    {type:'Wednesday - Short shakeout',badge:'st',dotc:'var(--am)',steps:[{t:'10 min easy warm-up jog.',p:'6:30/km'},{t:'10 min at easy pace. Do not push.',p:'6:15-6:30/km'},{t:'5 min easy cool-down.',p:'6:30/km'}]},
+    {type:'Saturday - Race day',badge:'si',dotc:'var(--rd)',steps:[{t:'10 min easy warm-up jog.',p:'6:30/km'},{t:'Run your 10k. You have trained for this.',p:'5:55-5:59/km'},{t:'Walk and recover. You have done it.',p:null}]}
+  ]}
+];
+var MILESTONES=[{w:2,e:'First proper interval session'},{w:4,e:'20 min continuous tempo - end of base phase'},{w:5,e:'First taste of race pace (5:55-5:59/km)'},{w:8,e:'24 min total at race pace - landmark session'},{w:10,e:'25 min continuous at sub-60 race pace'},{w:11,e:'30 min at race pace - peak session'},{w:12,e:'10k time trial - sub-60 attempt'}];
+var ICONS={easy:'&#127939;',tempo:'&#9201;',long:'&#128293;',race:'&#127919;',gym:'&#127947;',rest:'&#9729;'};
+var TLBL={easy:'Easy',tempo:'Tempo',long:'Intvls',race:'Race',gym:'Gym',rest:'Rest'};
+var DLBL={easy:'Easy run',tempo:'Tempo run',long:'Interval day',race:'Race pace',gym:'Gym day',rest:'Rest day'};
+
+function showTab(n,btn){
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('on');});
+  document.querySelectorAll('.tnbtn,.nbtn').forEach(function(b){b.classList.remove('on');});
+  document.getElementById('scr-'+n).classList.add('on');
+  document.querySelectorAll('[onclick*="\''+n+'\'"]').forEach(function(b){b.classList.add('on');});
+  if(n==='progress') renderProgress();
+  if(n==='dinners') renderDinners();
+  if(n==='running') renderRunning();
+  if(n==='food') renderFoodTab('');
+  if(n==='settings') renderSettings();
+}
+function chWk(d){CW=Math.max(1,Math.min(12,CW+d));CD=0;renderToday();document.getElementById('logWkNum').textContent=CW;}
+
+function renderToday(){
+  var ph=getPhase(CW),dt=getDT(CD,CW),dinner=getDinner(CW,CD),snack=SNACKS[dt]||SNACKS.rest,mac=MACROS[dt]||MACROS.rest,sess=SESS[dt]||SESS.rest,target=getKcal(CW);
+  document.getElementById('wnum').textContent='Week '+CW;
+  document.getElementById('logWkNum').textContent=CW;
+  var bn=document.getElementById('heroBanner');bn.className='hero '+ph.cls;
+  document.getElementById('heroTag').textContent=ph.tag;
+  document.getElementById('heroName').textContent=ph.name;
+  document.getElementById('heroDesc').textContent=ph.desc;
+  document.getElementById('heroKcal').textContent=target.toLocaleString();
+  document.getElementById('heroPace').textContent=ph.pace;
+  document.getElementById('wdots').innerHTML=DAYS.map(function(d,i){var t=getDT(i,CW),c=t==='race'?'race':t==='long'?'intvl':t;return '<div class="wdot '+c+(i===CD?' sel':'')+'" onclick="selDay('+i+')"><span class="wdi">'+ICONS[t]+'</span><span class="wdd">'+d+'</span><span class="wdt">'+TLBL[t]+'</span></div>';}).join('');
+  document.getElementById('dpills').innerHTML=DAYFULL.map(function(d,i){var t=getDT(i,CW);return '<button class="dpill'+(i===CD?' on':'')+'" onclick="selDay('+i+')">'+ICONS[t]+' '+d+'</button>';}).join('');
+  document.getElementById('dayLabel').textContent=DLBL[dt]||'Rest day';
+  var bf={time:'Breakfast',name:S.bfName||DEF.bfName,kcal:S.bfKcal||DEF.bfKcal,fixed:true};
+  var ln={time:'Lunch',name:S.lnName||DEF.lnName,kcal:S.lnKcal||DEF.lnKcal,fixed:true};
+  var sn={time:snack.t,name:snack.n,kcal:snack.k};
+  var dn={time:'Dinner',name:dinner.n,det:dinner.l,kcal:dinner.k,isDinner:true,yours:dinner.y,tip:dinner.t,didx:getDIdx(CW,CD)};
+  var meals=[bf,ln,sn,dn];
+  document.getElementById('mealContent').innerHTML=meals.map(function(m,i){
+    var key=CW+'-'+CD+'-'+i,logged=mLog[key],chips='',edit='';
+    if(m.fixed){chips='<span class="chip cg">Fixed</span> ';edit='<button class="ebtn" onclick="editFixed(this.dataset.k)" data-k="'+(i===0?'bf':'ln')+'">Edit</button>';}
+    if(m.isDinner){chips=m.yours?'<span class="chip cb">Your meal</span> <span class="chip ca">Lightened</span>':'<span class="chip cr">Recommended</span>';edit='<button class="ebtn" onclick="editDinner('+m.didx+')">Edit</button>';}
+    return '<div class="mrow"><span class="mtime">'+m.time+'</span><div style="'+(logged?'opacity:.3;text-decoration:line-through;':'')+'">'+
+      (chips?'<div style="margin-bottom:2px;">'+chips+'</div>':'')+
+      '<div class="mname">'+m.name+'</div>'+(m.det?'<div class="mdet">'+m.det+'</div>':'')+
+      '<div class="mkcal">~'+m.kcal+' kcal</div>'+(m.tip&&!logged?'<div class="mtip">'+m.tip+'</div>':'')+
+      '</div>'+edit+'</div>';
+  }).join('');
+  var sk='s-'+CW+'-'+CD,done=sDone[sk];
+  document.getElementById('sessTitle').textContent=['easy','tempo','long','race'].indexOf(dt)>=0?'Running session':'Today\'s session';
+  var pT=typeof sess.pace==='function'?sess.pace(CW):sess.pace;
+  var nT=typeof sess.note==='function'?sess.note(CW):sess.note;
+  var dT=typeof sess.det==='function'?sess.det(CW,CD):sess.det;
+  var bmap={easy:'sbe',tempo:'sbt',long:'sbi',race:'sbr',gym:'sbg',rest:'sbx'};
+  document.getElementById('sessContent').innerHTML='<div class="sess '+(dt==='long'?'intvl':dt)+'"><div class="sh"><span class="stitle">'+sess.title+'</span><span class="sbadge '+(bmap[dt]||'sbx')+'">'+sess.bl+'</span></div><div class="sdet">'+dT+'</div>'+(pT?'<div class="space-chip">Target: '+pT+'</div>':'')+' <div class="snote">'+nT+'</div></div><div id="gymBtnSlot"></div><button class="abtn'+(done?' on':'')+'">'+( done?'Session logged':'Mark session done')+'</button>';
+  var togBtn=document.querySelector('#sessContent .abtn');
+  if(togBtn) togBtn.onclick=function(){togSess(sk);};
+  if(dt==='gym'){
+    var slot=document.getElementById('gymBtnSlot');
+    if(slot){
+      var gb=document.createElement('button');
+      gb.textContent='View and edit your workout';
+      gb.style.cssText='display:block;width:100%;margin-bottom:8px;padding:10px 14px;border-radius:10px;border:1px solid var(--br2);background:var(--s2);color:var(--tx);font-size:12px;font-weight:500;cursor:pointer;font-family:sans-serif;text-align:left;-webkit-tap-highlight-color:transparent;';
+      gb.onclick=function(){openGymWorkout(CW,CD);};
+      slot.appendChild(gb);
+    }
+  }
+  document.getElementById('macroContent').innerHTML=[{l:'Protein',g:mac.p.g,p:mac.p.p,c:'var(--gn)'},{l:'Carbs',g:mac.c.g,p:mac.c.p,c:'var(--am)'},{l:'Fat',g:mac.f.g,p:mac.f.p,c:'var(--pu)'}].map(function(m){return '<div class="macrow"><span class="macl">'+m.l+'</span><div class="mact"><div class="macf" style="width:'+m.p+'%;background:'+m.c+';"></div></div><span class="macv">'+m.g+'g</span></div>';}).join('');
+  var lkc=0,lc=0;
+  meals.forEach(function(m,i){if(mLog[CW+'-'+CD+'-'+i]){lkc+=m.kcal||0;lc++;}});
+  var foodEntries=JSON.parse(localStorage.getItem('food-'+CW+'-'+CD)||'[]');
+  foodEntries.forEach(function(e){lkc+=e.k||0;});
+  var rem=Math.max(0,target-lkc),bp=Math.min(100,Math.round(lkc/target*100));
+  document.getElementById('logContent').innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:\'DM Serif Display\',serif;font-size:26px;">'+rem.toLocaleString()+'</span><span style="font-size:10px;color:var(--mu);">of '+target.toLocaleString()+' kcal left</span></div><div style="background:var(--s3);border-radius:3px;height:4px;overflow:hidden;margin:5px 0 8px;"><div style="height:4px;border-radius:3px;background:var(--gn);width:'+bp+'%;transition:width .4s;"></div></div><div style="font-size:10px;color:var(--mu);margin-bottom:7px;">'+lc+' of '+meals.length+' meals eaten</div><div class="lpills">'+meals.map(function(_,i){var key=CW+'-'+CD+'-'+i,on=mLog[key];var lbls=['Breakfast','Lunch','Snack','Dinner'];return '<span class="lpill'+(on?' on':'')+'" onclick="togMeal(\''+key+'\')">'+(on?'Done - ':'')+lbls[i]+'</span>';}).join('')+'</div>'+
+    (foodEntries.length>0?
+      '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--br);">'+
+      '<div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--mu);margin-bottom:6px;">Extra foods logged</div>'+
+      foodEntries.map(function(e){
+        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--br);">'+
+          '<span style="font-size:11px;color:var(--tx);">'+e.n+'</span>'+
+          '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">'+
+          '<span style="font-size:11px;font-weight:500;color:var(--gn);">'+e.k+' kcal</span>'+
+          '<button onclick="removeFoodEntry('+e.id+')" style="background:none;border:none;font-size:12px;color:var(--mu2);cursor:pointer;padding:2px 5px;font-family:\'DM Sans\',sans-serif;">x</button>'+
+          '</div></div>';
+      }).join('')+
+      '</div>'
+    :'')+
+    '<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;gap:10px;">'+
+    '<div style="min-width:0;"><div style="font-size:11px;font-weight:500;color:var(--tx);">Log a food or ingredient</div>'+
+    '<div style="font-size:10px;color:var(--mu);margin-top:2px;">Search ingredients and your meal plan</div></div>'+
+    '<button onclick="openFoodLog()" style="flex-shrink:0;padding:8px 13px;border-radius:10px;border:none;background:var(--gn);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:\'DM Sans\',sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent;">+ Add food</button>'+
+    '</div>';
+  document.getElementById('tipContent').innerHTML=TIPS[dt]||TIPS.rest;
+}
+function selDay(i){CD=i;renderToday();}
+function togMeal(k){mLog[k]=!mLog[k];sv('ml12w3',mLog);renderToday();}
+function togSess(k){sDone[k]=!sDone[k];sv('sd12w3',sDone);renderToday();toast(sDone[k]?'Session logged':'Session unmarked');}
+
+function saveWt(){var v=parseFloat(document.getElementById('wInput').value);if(isNaN(v)||v<30||v>300){toast('Enter a valid weight');return;}wLog[CW]=v;sv('wl12w3',wLog);document.getElementById('wInput').value='';renderProgress();toast('Week '+CW+' saved');}
+function delWt(w){delete wLog[w];sv('wl12w3',wLog);renderProgress();}
+function renderProgress(){
+  document.getElementById('logWkNum').textContent=CW;
+  var wks=Object.keys(wLog).map(Number).sort(function(a,b){return a-b;});
+  var sw=S.startWeight||70,gw=S.goalWeight||65;
+  document.getElementById('wEntries').innerHTML=wks.length===0?'<div style="font-size:11px;color:var(--mu);padding:9px 0;">No weigh-ins yet.</div>':wks.map(function(w,i){var wt=wLog[w],prev=i>0?wLog[wks[i-1]]:null,ch='';if(prev!=null){var d=(wt-prev).toFixed(1);ch='<span class="wchange '+(d<0?'wcd':d>0?'wcu':'wcs')+'">'+(d>0?'+':'')+d+' kg</span>';}return '<div class="wentry"><span class="wew">Week '+w+'</span><div style="display:flex;align-items:center;gap:7px;"><span class="wewt">'+wt+' kg</span>'+ch+'<button class="wdel" onclick="delWt('+w+')">Remove</button></div></div>';}).join('');
+  renderWChart();
+  var latest=wks.length>0?wLog[wks[wks.length-1]]:sw;
+  var lost=Math.max(0,sw-latest).toFixed(1),togo=Math.max(0,latest-gw).toFixed(1);
+  var pctW=Math.min(100,Math.max(0,Math.round((sw-latest)/(sw-gw)*100)));
+  document.getElementById('progStats').innerHTML='<div class="sc gn"><div class="sc-l">Lost so far</div><div class="sc-v">'+lost+' kg</div><div class="sc-s">of '+(sw-gw)+' kg goal</div></div><div class="sc am"><div class="sc-l">Still to go</div><div class="sc-v">'+togo+' kg</div><div class="sc-s">until '+gw+' kg</div></div>';
+  var pctR=Math.round(((CW-1)/12)*100),secG=Math.round((CW-1)*(8/12));
+  document.getElementById('runProg').innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline;"><span class="pbig" style="color:var(--bl);">'+pctR+'%</span><span style="font-size:10px;color:var(--mu);">~'+secG+' sec/km faster</span></div><div class="pt"><div class="pf" style="width:'+pctR+'%;background:var(--bl);"></div></div><div class="plbls"><span>6:07/km</span><span>6:03/km</span><span>5:59/km</span></div>';
+  document.getElementById('milestones').innerHTML=MILESTONES.map(function(m){var past=CW>m.w,now=CW===m.w;return '<div class="ms"><div style="flex:1;"><div class="msw" style="color:'+(now?'var(--gn)':'var(--tx)')+'">Week '+m.w+(now?' - you are here':'')+'</div><div class="mse" style="'+(past?'text-decoration:line-through;opacity:.4;':'')+'">'+m.e+'</div></div>'+(past?'<span style="font-size:11px;color:var(--gn);font-weight:600;">Done</span>':now?'<span style="font-size:10px;color:var(--am);font-weight:600;">Now</span>':'')+'</div>';}).join('');
+}
+function renderWChart(){
+  var el=document.getElementById('wChart'),sw=S.startWeight||70,gw=S.goalWeight||65;
+  var wks=Object.keys(wLog).map(Number).sort(function(a,b){return a-b;});
+  var W=el.offsetWidth||320,H=110,pd={t:10,r:14,b:18,l:34};
+  var cW=W-pd.l-pd.r,cH=H-pd.t-pd.b;
+  var all=[sw].concat(wks.map(function(w){return wLog[w];})).concat([gw]);
+  var yMin=Math.floor(Math.min.apply(null,all))-1,yMax=Math.ceil(Math.max.apply(null,all))+1,yR=yMax-yMin;
+  function xp(w){return pd.l+((w-1)/11)*cW;}
+  function yp(v){return pd.t+((yMax-v)/yR)*cH;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+  for(var y=Math.ceil(yMin);y<=Math.floor(yMax);y++){var yv=yp(y);s+='<line x1="'+pd.l+'" y1="'+yv+'" x2="'+(W-pd.r)+'" y2="'+yv+'" stroke="rgba(0,0,0,0.07)" stroke-width="1"/><text x="'+(pd.l-3)+'" y="'+(yv+3.5)+'" font-size="8.5" fill="#999" text-anchor="end" font-family="DM Sans,sans-serif">'+y+'</text>';}
+  var gy=yp(gw);s+='<line x1="'+pd.l+'" y1="'+gy+'" x2="'+(W-pd.r)+'" y2="'+gy+'" stroke="#2e7d52" stroke-width="1" stroke-dasharray="4,3" opacity=".5"/><text x="'+(W-pd.r+2)+'" y="'+(gy+3.5)+'" font-size="8" fill="#2e7d52" font-family="DM Sans,sans-serif">Goal</text>';
+  [1,4,8,12].forEach(function(w){s+='<text x="'+xp(w)+'" y="'+(H-2)+'" font-size="8.5" fill="#999" text-anchor="middle" font-family="DM Sans,sans-serif">W'+w+'</text>';});
+  s+='<circle cx="'+xp(1)+'" cy="'+yp(sw)+'" r="3" fill="#ccc"/>';
+  if(wks.length>0){var pts=xp(1)+','+yp(sw);wks.forEach(function(w){pts+=' '+xp(w)+','+yp(wLog[w]);});s+='<polyline points="'+pts+'" fill="none" stroke="#2e7d52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';wks.forEach(function(w){var v=wLog[w];s+='<circle cx="'+xp(w)+'" cy="'+yp(v)+'" r="4" fill="#2e7d52"/><text x="'+xp(w)+'" y="'+(yp(v)-8)+'" font-size="8.5" fill="#2e7d52" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="600">'+v+'</text>';});}
+  var lw=wks.length>0?wks[wks.length-1]:1,lv=wks.length>0?wLog[lw]:sw;
+  if(lw<12) s+='<line x1="'+xp(lw)+'" y1="'+yp(lv)+'" x2="'+xp(12)+'" y2="'+yp(gw)+'" stroke="#2e7d52" stroke-width="1.5" stroke-dasharray="3,3" opacity=".3"/>';
+  s+='</svg>';el.innerHTML=s;
+}
+function renderDinners(){
+  var phcol={p1:'var(--gn)',p2:'var(--am)',p3:'var(--pu)'},phbg={p1:'rgba(46,125,82,0.08)',p2:'rgba(180,83,9,0.08)',p3:'rgba(109,40,217,0.08)'},h='';
+  for(var w=1;w<=12;w++){
+    var ph=getPhase(w);
+    h+='<div style="margin-bottom:13px;"><div style="font-family:\'DM Serif Display\',serif;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px;">Week '+w+' <span style="font-size:9px;color:'+phcol[ph.cls]+';background:'+phbg[ph.cls]+';padding:2px 8px;border-radius:20px;font-weight:600;">'+ph.name+'</span></div><div class="dgrid">';
+    for(var d=0;d<7;d++){
+      var din=getDinner(w,d),t=getDT(d,w),didx=getDIdx(w,d);
+      h+='<div class="dcell" onclick="openRecipe('+didx+')"><div class="dcd">'+ICONS[t]+' '+DAYS[d]+'</div><div class="dcn">'+din.n+'</div><span class="dcb '+(din.y?'dcby':'dcbr')+'">'+(din.y?'Yours':'Rec')+'</span></div>';
+    }
+    h+='</div></div>';
+  }
+  document.getElementById('dinnerSched').innerHTML=h;
+}
+function openRecipe(idx){
+  var d=getDinnerData(idx);
+  var ingHtml=d.ing?d.ing.map(function(i){return '<li style="font-size:12px;color:var(--mu);padding:4px 0;border-bottom:1px solid var(--br);line-height:1.5;">'+i+'</li>';}).join(''):'<li style="font-size:12px;color:var(--mu);">No ingredients listed.</li>';
+  var recHtml=d.rec?d.rec.map(function(s,i){return '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--br);align-items:flex-start;"><span style="background:var(--gn);color:#fff;font-size:10px;font-weight:600;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">'+(i+1)+'</span><span style="font-size:12px;color:var(--mu);line-height:1.5;">'+s+'</span></div>';}).join(''):'<div style="font-size:12px;color:var(--mu);">No recipe listed.</div>';
+  openSh(d.n,
+    '<div style="margin-bottom:14px;"><span class="chip '+(d.y?'cb':'cr')+'" style="margin-bottom:8px;display:inline-block;">'+(d.y?'Your meal':'Recommended')+'</span>'+
+    '<div style="font-size:11px;color:var(--pu);font-style:italic;line-height:1.6;margin-bottom:6px;">'+d.t+'</div>'+
+    '<div style="font-size:11px;color:var(--mu);">~'+d.k+' kcal per serving</div></div>'+
+    '<div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--mu);margin-bottom:8px;">Ingredients (serves 2)</div>'+
+    '<ul style="list-style:none;padding:0;margin-bottom:16px;">'+ingHtml+'</ul>'+
+    '<div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--mu);margin-bottom:8px;">Method</div>'+
+    '<div style="margin-bottom:12px;">'+recHtml+'</div>'+
+    '<div class="sheet-actions"><button class="sbtn-c" onclick="closeSh()">Close</button><button class="sbtn-s" onclick="closeSh();editDinner('+idx+')">Edit this dinner</button></div>'
+  );
+}
+
+function renderRunning(){
+  document.getElementById('rStats').innerHTML='<div class="sc pu"><div class="sc-l">Current 10k</div><div class="sc-v" style="font-size:15px;">'+(S.curr10k||DEF.curr10k)+'</div><div class="sc-s">6:07/km pace</div></div><div class="sc gn"><div class="sc-l">Target 10k</div><div class="sc-v" style="font-size:15px;">'+(S.target10k||DEF.target10k)+'</div><div class="sc-s">5:59/km needed</div></div><div class="sc bl"><div class="sc-l">Current 5k</div><div class="sc-v" style="font-size:15px;">'+(S.curr5k||DEF.curr5k)+'</div><div class="sc-s">5:47/km pace</div></div><div class="sc am"><div class="sc-l">Pace to find</div><div class="sc-v">8 sec/km</div><div class="sc-s">over 12 weeks</div></div>';
+  var bc={se:'background:rgba(46,125,82,0.1);color:var(--gn);',st:'background:rgba(180,83,9,0.1);color:var(--am);',si:'background:rgba(185,28,28,0.08);color:var(--rd);'};
+  var bl={se:'Easy',st:'Tempo',si:'Intervals'};
+  document.getElementById('runPlan').innerHTML=RPLAN.map(function(r){
+    var sh=r.sessions.map(function(sess){
+      var steps=sess.steps.map(function(step){return '<div class="rsd-step"><div class="rsd-dot" style="background:'+sess.dotc+';"></div><div class="rsd-text">'+step.t+(step.p?'<br><span class="rsd-pace">'+step.p+'</span>':'')+'</div></div>';}).join('');
+      return '<div class="rsd"><div class="rsd-head"><span class="rsd-title">'+sess.type+'</span><span class="rsd-badge" style="'+bc[sess.badge]+'">'+bl[sess.badge]+'</span></div><div class="rsd-steps">'+steps+'</div></div>';
+    }).join('');
+    var pills=r.sessions.map(function(sess){return '<span class="rwk-pill '+sess.badge+'">'+bl[sess.badge]+'</span>';}).join('');
+    return '<div class="rwk '+r.pc+'" id="rwk-'+r.w+'"><div class="rwk-header" onclick="toggleRwk('+r.w+')"><div><div style="display:flex;align-items:center;gap:8px;"><span class="rwk-num">Week '+r.w+'</span><span class="rwk-ph">'+r.ph+'</span></div><div class="rwk-summary">'+pills+'</div></div><span class="rwk-chevron">&#8964;</span></div><div class="rwk-body"><div class="rwk-focus">'+r.focus+'</div>'+sh+'</div></div>';
+  }).join('');
+}
+function toggleRwk(w){document.getElementById('rwk-'+w).classList.toggle('open');}
+function renderSettings(){var vs=[['startWeight',(S.startWeight||70)+' kg'],['goalWeight',(S.goalWeight||65)+' kg'],['kcal1',(S.kcal1||1850).toLocaleString()+' kcal'],['kcal2',(S.kcal2||1800).toLocaleString()+' kcal'],['kcal3',(S.kcal3||1750).toLocaleString()+' kcal'],['curr5k',S.curr5k||DEF.curr5k],['curr10k',S.curr10k||DEF.curr10k],['target10k',S.target10k||DEF.target10k]];vs.forEach(function(kv){var el=document.getElementById('sv-'+kv[0]);if(el) el.textContent=kv[1];});}
+var SDEFS={startWeight:{l:'Starting weight (kg)',t:'number',k:'startWeight'},goalWeight:{l:'Goal weight (kg)',t:'number',k:'goalWeight'},kcal1:{l:'Phase 1 daily calories',t:'number',k:'kcal1'},kcal2:{l:'Phase 2 daily calories',t:'number',k:'kcal2'},kcal3:{l:'Phase 3 daily calories',t:'number',k:'kcal3'},curr5k:{l:'Current 5k time',t:'text',k:'curr5k'},curr10k:{l:'Current 10k time',t:'text',k:'curr10k'},target10k:{l:'Target 10k time',t:'text',k:'target10k'}};
+function openS(id){var d=SDEFS[id];if(!d) return;openSh(d.l,'<div class="sfield"><label>'+d.l+'</label><input type="'+(d.t||'text')+'" id="si" value="'+(S[d.k]||'')+'"></div><div class="sheet-actions"><button class="sbtn-c" onclick="closeSh()">Cancel</button><button class="sbtn-s" onclick="saveS(\''+id+'\')">Save</button></div>');setTimeout(function(){var el=document.getElementById('si');if(el) el.focus();},200);}
+function saveS(id){var d=SDEFS[id],inp=document.getElementById('si'),val=d.t==='number'?parseFloat(inp.value):inp.value.trim();if(d.t==='number'&&isNaN(val)){toast('Enter a valid number');return;}S[d.k]=val;sv('s12w3',S);closeSh();renderSettings();renderToday();toast('Saved');}
+function editFixed(w){
+  var isBf=w==='bf';
+  var nk=isBf?'bfName':'lnName';
+  var mk=isBf?'bfMeta':'lnMeta';
+  var kk=isBf?'bfKcal':'lnKcal';
+  var title=isBf?'Edit breakfast':'Edit lunch';
+  var hint=isBf?'Update your breakfast description and calorie count.':'Update your lunch description and calorie count.';
+  document.getElementById('shTitle').textContent=title;
+  document.getElementById('shBody').innerHTML=
+    '<p style="font-size:11px;color:var(--mu);line-height:1.6;margin-bottom:12px;">'+hint+'</p>'+
+    '<div class="sfield"><label>Meal description</label>'+
+    '<textarea id="fnI" style="min-height:76px;">'+(S[nk]||DEF[nk])+'</textarea></div>'+
+    '<div class="sfield"><label>Calorie and protein note</label>'+
+    '<input type="text" id="fmI" value="'+(S[mk]||DEF[mk])+'"></div>'+
+    '<div class="sfield"><label>Calories in kcal (for the tracker)</label>'+
+    '<input type="number" id="fkI" value="'+(S[kk]||DEF[kk])+'" min="0" max="2000"></div>'+
+    '<div class="sheet-actions">'+
+    '<button class="sbtn-c" onclick="closeSh()">Cancel</button>'+
+    '<button class="sbtn-s" id="efSaveBtn">Save changes</button>'+
+    '</div>'+
+    '<button class="sbtn-d" id="efResetBtn">Reset to default</button>';
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('efSaveBtn').onclick=function(){saveFixed(w);};
+  document.getElementById('efResetBtn').onclick=function(){resetFixed(w);};
+}
+function saveFixed(w){
+  var isBf=w==='bf';
+  var n=document.getElementById('fnI').value.trim();
+  var m=document.getElementById('fmI').value.trim();
+  var k=parseFloat(document.getElementById('fkI').value);
+  if(!n){toast('Enter a description');return;}
+  S[isBf?'bfName':'lnName']=n;
+  S[isBf?'bfMeta':'lnMeta']=m;
+  if(!isNaN(k)) S[isBf?'bfKcal':'lnKcal']=k;
+  sv('s12w3',S);
+  document.getElementById('overlay').classList.remove('on');
+  renderToday();
+  toast('Saved');
+}
+function resetFixed(w){
+  var isBf=w==='bf';
+  S[isBf?'bfName':'lnName']=DEF[isBf?'bfName':'lnName'];
+  S[isBf?'bfMeta':'lnMeta']=DEF[isBf?'bfMeta':'lnMeta'];
+  S[isBf?'bfKcal':'lnKcal']=DEF[isBf?'bfKcal':'lnKcal'];
+  sv('s12w3',S);
+  document.getElementById('overlay').classList.remove('on');
+  renderToday();
+  toast('Reset to default');
+}
+function editDinner(idx){var d=getDinnerData(idx);openSh('Edit dinner','<div class="sfield"><label>Dinner name</label><input type="text" id="dn" value="'+d.n+'"></div><div class="sfield"><label>Lightened recipe notes</label><textarea id="dl">'+d.l+'</textarea></div><div class="sfield"><label>Calories (kcal)</label><input type="number" id="dk" value="'+d.k+'"></div><div class="sfield"><label>Tip for this dinner</label><input type="text" id="dt" value="'+d.t+'"></div><div class="sheet-actions"><button class="sbtn-c" onclick="closeSh()">Cancel</button><button class="sbtn-s" onclick="saveDinner('+idx+')">Save</button></div><button class="sbtn-d" onclick="resetDinner('+idx+')">Reset to default</button>');}
+function saveDinner(idx){var n=document.getElementById('dn').value.trim(),l=document.getElementById('dl').value.trim(),k=parseFloat(document.getElementById('dk').value),t=document.getElementById('dt').value.trim();if(!n){toast('Enter a dinner name');return;}dEdit[idx]={n:n,l:l,k:isNaN(k)?DDEF[idx].k:k,t:t,y:DDEF[idx].y};sv('de12w3',dEdit);closeSh();var scr=document.querySelector('.scr.on');if(scr&&scr.id==='scr-dinners') renderDinners();renderToday();toast('Dinner updated');}
+function resetDinner(idx){delete dEdit[idx];sv('de12w3',dEdit);closeSh();var scr=document.querySelector('.scr.on');if(scr&&scr.id==='scr-dinners') renderDinners();renderToday();toast('Reset to default');}
+function clearAll(){if(!confirm('Reset all logged data?')) return;wLog={};mLog={};sDone={};dEdit={};sv('wl12w3',wLog);sv('ml12w3',mLog);sv('sd12w3',sDone);sv('de12w3',dEdit);toast('All data cleared');renderToday();}
+function openSh(title,body){document.getElementById('shTitle').textContent=title;document.getElementById('shBody').innerHTML=body;document.getElementById('overlay').classList.add('on');}
+function closeSh(e){if(e&&e.target!==document.getElementById('overlay')) return;document.getElementById('overlay').classList.remove('on');}
+var toastT;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},2400);}
+
+// ── FOOD LOGGER ─────────────────────────────────────────────────────────────
+function openFoodLog(){
+  renderFoodSearch('');
+  openSh('Add food',
+    '<div style="margin-bottom:10px;">'+
+    '<input type="text" id="foodSearch" placeholder="Search e.g. chicken, rice, salmon..." '+
+    'oninput="renderFoodSearch(this.value)" '+
+    'style="width:100%;padding:10px 12px;border:1px solid var(--br2);border-radius:var(--rs);font-size:15px;font-family:\'DM Sans\',sans-serif;background:var(--s2);color:var(--tx);">'+
+    '</div>'+
+    '<div id="foodResults" style="max-height:360px;overflow-y:auto;"></div>'
+  );
+  setTimeout(function(){var el=document.getElementById('foodSearch');if(el) el.focus();},200);
+}
+
+function renderFoodSearch(q){
+  var el=document.getElementById('foodResults');
+  if(!el) return;
+  var query=(q||'').toLowerCase().trim();
+  var custom=getCustomFoods();
+  var cats={};
+  var catOrder=[];
+  FOODS.forEach(function(f){
+    if(!query||f.n.toLowerCase().indexOf(query)>=0||f.cat.toLowerCase().indexOf(query)>=0){
+      if(!cats[f.cat]){cats[f.cat]=[];catOrder.push(f.cat);}
+      cats[f.cat].push({src:'lib',food:f});
+    }
+  });
+  custom.forEach(function(f){
+    if(!query||f.n.toLowerCase().indexOf(query)>=0||(f.cat||'').toLowerCase().indexOf(query)>=0){
+      var cat=f.cat||'My foods';
+      if(!cats[cat]){cats[cat]=[];catOrder.push(cat);}
+      cats[cat].push({src:'custom',food:f});
+    }
+  });
+  if(catOrder.length===0){
+    el.innerHTML='<div style="padding:20px;text-align:center;font-size:12px;color:var(--mu);">No foods found. Try a different search.</div>';
+    return;
+  }
+  window._fm=[];
+  var preferred=['My foods','Your meals','Your dinners','Protein','Carbs','Dairy','Legumes','Veg','Fats'];
+  var orderedCats=!query?preferred.filter(function(c){return cats[c];}):catOrder;
+  var ov=getLibOverrides();
+  var html='';
+  orderedCats.forEach(function(cat){
+    var items=cats[cat];
+    if(!items) return;
+    html+='<div style="font-size:9px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--mu);padding:10px 0 5px;">'+cat+'</div>';
+    items.forEach(function(item){
+      var f=item.food;
+      var i=window._fm.length;
+      window._fm.push(item);
+      var libIdx=item.src==='lib'?FOODS.indexOf(f):-1;
+      var kcal=(libIdx>=0&&ov[libIdx]!==undefined)?ov[libIdx].k:f.k;
+      var fp=libIdx>=0?(ov[libIdx]&&ov[libIdx].p!==undefined?ov[libIdx].p:f.p):f.p;
+      var fc=libIdx>=0?(ov[libIdx]&&ov[libIdx].c!==undefined?ov[libIdx].c:f.c):f.c;
+      var ff=libIdx>=0?(ov[libIdx]&&ov[libIdx].f!==undefined?ov[libIdx].f:f.f):f.f;
+      var macroStr=(fp!==undefined&&fp!==null)?'P:'+(fp||0)+'g  C:'+(fc||0)+'g  F:'+(ff||0)+'g':'';
+      html+='<div onclick="addFoodByIdx('+i+')" style="display:flex;justify-content:space-between;align-items:center;padding:10px;margin-bottom:3px;background:var(--s2);border-radius:var(--rs);cursor:pointer;-webkit-tap-highlight-color:transparent;">'+
+        '<div style="min-width:0;padding-right:8px;">'+
+        '<div style="font-size:12px;color:var(--tx);line-height:1.4;">'+f.n+'</div>'+
+        (macroStr?'<div style="font-size:10px;color:var(--mu);margin-top:1px;">'+macroStr+'</div>':'')+
+        '</div>'+
+        '<span style="font-size:12px;font-weight:600;color:var(--gn);flex-shrink:0;">'+kcal+' kcal</span>'+
+        '</div>';
+    });
+  });
+  el.innerHTML=html;
+}
+
+function addFoodByIdx(i){
+  var item=window._fm&&window._fm[i];
+  if(!item) return;
+  var f=item.food||item;
+  var ov=getLibOverrides();
+  var libIdx=item.src==='lib'?FOODS.indexOf(f):-1;
+  var kcal=(libIdx>=0&&ov[libIdx]!==undefined)?ov[libIdx].k:f.k;
+  addFoodToLog(f.n,kcal);
+}
+
+function addLibFood(i){
+  var f=window._libMatches&&window._libMatches[i];
+  if(!f) return;
+  var ov=getLibOverrides();
+  var libIdx=FOODS.indexOf(f);
+  var kcal=(libIdx>=0&&ov[libIdx])?ov[libIdx].k:f.k;
+  addFoodToLog(f.n,kcal);
+  toast(f.n.split('(')[0].trim()+' logged - '+kcal+' kcal');
+}
+function openLibFoodEdit(libIdx){
+  var f=FOODS[libIdx];
+  if(!f) return;
+  var ov=getLibOverrides();
+  var saved=ov[libIdx]||{};
+  var pk=saved.k!==undefined?saved.k:f.k;
+  var pp=saved.p!==undefined?saved.p:(f.p||0);
+  var pc=saved.c!==undefined?saved.c:(f.c||0);
+  var pf=saved.f!==undefined?saved.f:(f.f||0);
+  var hasOverride=ov[libIdx]!==undefined;
+  document.getElementById('shTitle').textContent='Edit food values';
+  document.getElementById('shBody').innerHTML=
+    '<div style="font-size:13px;font-weight:500;color:var(--tx);margin-bottom:4px;">'+f.n+'</div>'+
+    '<div style="font-size:10px;color:var(--mu);margin-bottom:14px;">'+f.cat+' &middot; Edit values for accuracy. Changes save to your device.</div>'+
+    '<div class="sfield"><label>Calories (kcal)</label>'+
+    '<input type="number" id="lf_k" value="'+pk+'" min="0" max="5000"></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;">'+
+    '<div class="sfield" style="margin-bottom:0;"><label>Protein (g)</label>'+
+    '<input type="number" id="lf_p" value="'+pp+'" min="0" max="500"></div>'+
+    '<div class="sfield" style="margin-bottom:0;"><label>Carbs (g)</label>'+
+    '<input type="number" id="lf_c" value="'+pc+'" min="0" max="500"></div>'+
+    '<div class="sfield" style="margin-bottom:0;"><label>Fat (g)</label>'+
+    '<input type="number" id="lf_f" value="'+pf+'" min="0" max="500"></div>'+
+    '</div>'+
+    '<div class="sheet-actions">'+
+    '<button class="sbtn-c" onclick="closeSh()">Cancel</button>'+
+    '<button class="sbtn-s" id="lfLogBtn">Save &amp; log</button>'+
+    '</div>'+
+    '<button class="sbtn-s" id="lfSaveBtn" style="width:100%;margin-top:8px;background:var(--s2);color:var(--tx);border:1px solid var(--br2);">Save without logging</button>'+
+    (hasOverride?'<button class="sbtn-d" id="lfResetBtn" style="margin-top:8px;">Reset to defaults</button>':'');
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('lfLogBtn').onclick=function(){saveLibFood(libIdx,true);};
+  document.getElementById('lfSaveBtn').onclick=function(){saveLibFood(libIdx,false);};
+  if(hasOverride) document.getElementById('lfResetBtn').onclick=function(){resetLibFood(libIdx);};
+}
+function saveLibFood(libIdx,andLog){
+  var k=parseFloat(document.getElementById('lf_k').value);
+  var p=parseFloat(document.getElementById('lf_p').value);
+  var c=parseFloat(document.getElementById('lf_c').value);
+  var fv=parseFloat(document.getElementById('lf_f').value);
+  if(isNaN(k)||k<0){toast('Enter a valid calorie amount');return;}
+  var ov=getLibOverrides();
+  ov[libIdx]={k:k,p:isNaN(p)?0:p,c:isNaN(c)?0:c,f:isNaN(fv)?0:fv};
+  saveLibOverrides(ov);
+  document.getElementById('overlay').classList.remove('on');
+  if(andLog){
+    var f=FOODS[libIdx];
+    addFoodToLog(f.n,k);
+    toast(f.n.split('(')[0].trim()+' saved and logged - '+k+' kcal');
+  } else {
+    toast('Values saved');
+  }
+  renderFoodTab(document.getElementById('foodTabSearch')?document.getElementById('foodTabSearch').value:'');
+}
+function resetLibFood(libIdx){
+  var ov=getLibOverrides();
+  delete ov[libIdx];
+  saveLibOverrides(ov);
+  document.getElementById('overlay').classList.remove('on');
+  toast('Reset to default values');
+  renderFoodTab('');
+}
+function openAddFoodSheet(existingIdx, existing){
+  var isEdit=existingIdx!==null;
+  document.getElementById('shTitle').textContent=isEdit?'Edit food':'Add custom food';
+  document.getElementById('shBody').innerHTML=
+    '<p style="font-size:11px;color:var(--mu);line-height:1.6;margin-bottom:12px;">'+(isEdit?'Edit this food in your personal library.':'Add a new food to your personal library. You can search for it when logging calories.')+' </p>'+
+    '<div class="sfield"><label>Food name</label>'+
+    '<input type="text" id="cfName" placeholder="e.g. Homemade protein bar" value="'+(existing?existing.n:'')+'" ></div>'+
+    '<div class="sfield"><label>Category</label>'+
+    '<input type="text" id="cfCat" placeholder="e.g. Snacks, Breakfast, Protein..." value="'+(existing?existing.cat:'My foods')+'"></div>'+
+    '<div class="sfield"><label>Calories in kcal</label>'+
+    '<input type="number" id="cfKcal" placeholder="e.g. 320" value="'+(existing?existing.k:'')+'" min="0" max="5000"></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:13px;">'+
+    '<div class="sfield" style="margin-bottom:0;"><label>Protein (g)</label>'+
+    '<input type="number" id="cfP" placeholder="0" value="'+(existing&&existing.p!==undefined?existing.p:'')+'" min="0" max="500"></div>'+
+    '<div class="sfield" style="margin-bottom:0;"><label>Carbs (g)</label>'+
+    '<input type="number" id="cfC" placeholder="0" value="'+(existing&&existing.c!==undefined?existing.c:'')+'" min="0" max="500"></div>'+
+    '<div class="sfield" style="margin-bottom:0;"><label>Fat (g)</label>'+
+    '<input type="number" id="cfF" placeholder="0" value="'+(existing&&existing.f!==undefined?existing.f:'')+'" min="0" max="500"></div>'+
+    '</div>'+
+    '<div class="sfield"><label>Notes (optional)</label>'+
+    '<input type="text" id="cfNotes" placeholder="e.g. per 100g, per bar, per slice..." value="'+(existing&&existing.notes?existing.notes:'')+'" ></div>'+
+    '<div class="sheet-actions">'+
+    '<button class="sbtn-c" onclick="closeSh()">Cancel</button>'+
+    '<button class="sbtn-s" id="cfSaveBtn">'+(isEdit?'Save changes':'Add to library')+'</button>'+
+    '</div>'+
+    (isEdit?'<button class="sbtn-d" id="cfDelBtn">Delete this food</button>':'');
+  document.getElementById('overlay').classList.add('on');
+  document.getElementById('cfSaveBtn').onclick=function(){saveCustomFood(existingIdx);};
+  if(isEdit) document.getElementById('cfDelBtn').onclick=function(){deleteCustomFood(existingIdx);};
+  setTimeout(function(){var el=document.getElementById('cfName');if(el) el.focus();},200);
+}
+
+function saveCustomFood(existingIdx){
+  var n=document.getElementById('cfName').value.trim();
+  var cat=document.getElementById('cfCat').value.trim()||'My foods';
+  var k=parseFloat(document.getElementById('cfKcal').value);
+  var p=parseFloat(document.getElementById('cfP').value);
+  var c=parseFloat(document.getElementById('cfC').value);
+  var fv=parseFloat(document.getElementById('cfF').value);
+  var notes=document.getElementById('cfNotes').value.trim();
+  if(!n){toast('Enter a food name');return;}
+  if(isNaN(k)||k<=0){toast('Enter a valid calorie amount');return;}
+  var custom=getCustomFoods();
+  var entry={
+    n:n+(notes?' ('+notes+')':''),
+    k:k,cat:cat,notes:notes,
+    p:isNaN(p)?0:p,
+    c:isNaN(c)?0:c,
+    f:isNaN(fv)?0:fv
+  };
+  if(existingIdx!==null){custom[existingIdx]=entry;toast('Food updated');}
+  else{custom.push(entry);toast(n+' added to your library');}
+  saveCustomFoods(custom);
+  document.getElementById('overlay').classList.remove('on');
+  renderFoodTab(document.getElementById('foodTabSearch')?document.getElementById('foodTabSearch').value:'');
+}
+
+function editCustomFood(idx){
+  var custom=getCustomFoods();
+  var f=custom[idx];
+  if(f) openAddFoodSheet(idx, f);
+}
+
+function deleteCustomFood(idx){
+  var custom=getCustomFoods();
+  var name=custom[idx]?custom[idx].n:'this food';
+  custom.splice(idx,1);
+  saveCustomFoods(custom);
+  document.getElementById('overlay').classList.remove('on');
+  renderFoodTab('');
+  toast(name+' deleted');
+}
+
+// ── GYM WORKOUT TRACKER ──────────────────────────────────────────────────────
+
+var GYM_DEFAULTS = {
+  // ── PHASE 1: Weeks 1-4 ───────────────────────────────────────────────────
+  p1_legs: [
+    {name:'Barbell squats',sets:3,reps:'8-10',weight:''},
+    {name:'Romanian deadlifts',sets:3,reps:'8-10',weight:''},
+    {name:'Leg press',sets:3,reps:'10-12',weight:''},
+    {name:'Walking lunges',sets:3,reps:'10 each leg',weight:''},
+    {name:'Leg curl (hamstrings)',sets:3,reps:'10-12',weight:''},
+    {name:'Calf raises',sets:3,reps:'15',weight:''},
+    {name:'Plank',sets:3,reps:'30 sec',weight:''}
+  ],
+  p1_upper: [
+    {name:'Bench press',sets:3,reps:'8-10',weight:''},
+    {name:'Bent-over rows',sets:3,reps:'8-10',weight:''},
+    {name:'Overhead press',sets:3,reps:'8-10',weight:''},
+    {name:'Lat pulldown',sets:3,reps:'10-12',weight:''},
+    {name:'Dumbbell bicep curls',sets:3,reps:'10-12',weight:''},
+    {name:'Tricep dips or pushdowns',sets:3,reps:'10-12',weight:''},
+    {name:'Dead bug (core)',sets:3,reps:'10 each side',weight:''}
+  ],
+  // ── PHASE 2: Weeks 5-8 ───────────────────────────────────────────────────
+  p2_legs: [
+    {name:'Barbell squats',sets:4,reps:'8-10',weight:''},
+    {name:'Romanian deadlifts',sets:4,reps:'8-10',weight:''},
+    {name:'Single-leg press',sets:3,reps:'10-12 each',weight:''},
+    {name:'Hip thrusts',sets:3,reps:'10-12',weight:''},
+    {name:'Nordic hamstring curls',sets:3,reps:'6-8',weight:''},
+    {name:'Bulgarian split squats',sets:3,reps:'8-10 each',weight:''},
+    {name:'Calf raises',sets:3,reps:'15-20',weight:''},
+    {name:'Plank',sets:3,reps:'45 sec',weight:''}
+  ],
+  p2_upper: [
+    {name:'Bench press',sets:4,reps:'8-10',weight:''},
+    {name:'Bent-over rows',sets:4,reps:'8-10',weight:''},
+    {name:'Overhead press',sets:3,reps:'10-12',weight:''},
+    {name:'Pull-ups or lat pulldown',sets:3,reps:'8-10',weight:''},
+    {name:'Dumbbell lateral raises',sets:3,reps:'12-15',weight:''},
+    {name:'Face pulls',sets:3,reps:'15',weight:''},
+    {name:'Bicep curls',sets:3,reps:'10-12',weight:''},
+    {name:'Tricep pushdowns',sets:3,reps:'12-15',weight:''}
+  ],
+  // ── PHASE 3: Weeks 9-12 (maintenance - lower volume) ─────────────────────
+  p3_legs: [
+    {name:'Barbell squats',sets:3,reps:'8',weight:''},
+    {name:'Romanian deadlifts',sets:3,reps:'8',weight:''},
+    {name:'Single-leg press',sets:3,reps:'10 each',weight:''},
+    {name:'Hip thrusts',sets:3,reps:'10',weight:''},
+    {name:'Calf raises',sets:3,reps:'15',weight:''},
+    {name:'Plank',sets:3,reps:'60 sec',weight:''}
+  ],
+  p3_upper: [
+    {name:'Bench press',sets:3,reps:'8',weight:''},
+    {name:'Bent-over rows',sets:3,reps:'8',weight:''},
+    {name:'Overhead press',sets:3,reps:'8',weight:''},
+    {name:'Lat pulldown',sets:3,reps:'10',weight:''},
+    {name:'Lateral raises',sets:3,reps:'12',weight:''},
+    {name:'Dead bug (core)',sets:3,reps:'10 each side',weight:''}
+  ]
+};
+
+
+function getGymPhaseKey(week){
+  return week<=4?'p1':week<=8?'p2':'p3';
+}
+
+function getGymSplitKey(week, day){
+  // day index 1 = Tuesday = legs, day index 3 = Thursday = whole body
+  var ph=getGymPhaseKey(week);
+  var split=day===1?'legs':'upper';
+  return ph+'_'+split;
+}
+
+function getGymSplitLabel(day){
+  return day===1?'Legs':'Whole body';
+}
+
+function getGymWorkout(week, day){
+  var key='gym-'+week+'-'+day;
+  var saved=localStorage.getItem(key);
+  if(saved) return JSON.parse(saved);
+  var splitKey=getGymSplitKey(week,day);
+  return JSON.parse(JSON.stringify(GYM_DEFAULTS[splitKey]));
+}
+
+function saveGymWorkout(week, day, exercises){
+  localStorage.setItem('gym-'+week+'-'+day, JSON.stringify(exercises));
+}
+
+function openGymWorkout(week, day){
+  var exercises=getGymWorkout(week,day);
+  var phLabel=(week<=4?'Phase 1':week<=8?'Phase 2':'Phase 3')+' - '+getGymSplitLabel(day)+' day';
+  renderGymSheet(week, day, exercises, phLabel);
+}
+
+function renderGymSheet(week, day, exercises, phLabel){
+  document.getElementById('shTitle').textContent='Week '+week+' - '+getGymSplitLabel(day)+(day===1?' (Legs)':' (Whole body)');
+  document.getElementById('shBody').innerHTML=
+    '<p style="font-size:11px;color:var(--mu);line-height:1.6;margin-bottom:12px;">'+phLabel+'. Tap any field to edit. Changes save automatically.</p>'+
+    '<div id="gymExList"></div>'+
+    '<button id="addExBtn" style="width:100%;padding:10px;border-radius:10px;border:1px dashed var(--br2);background:transparent;color:var(--gn);font-size:12px;font-weight:600;cursor:pointer;font-family:sans-serif;margin-top:4px;">+ Add exercise</button>'+
+    '<div style="display:flex;gap:8px;margin-top:12px;">'+
+    '<button id="resetGymBtn" style="flex:1;padding:11px;border-radius:var(--r);border:1px solid var(--br2);background:var(--s2);color:var(--mu);font-size:12px;font-weight:600;cursor:pointer;font-family:sans-serif;">Reset to default</button>'+
+    '<button id="doneGymBtn" style="flex:2;padding:11px;border-radius:var(--r);border:none;background:var(--gn);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:sans-serif;">Done</button>'+
+    '</div>';
+  document.getElementById('overlay').classList.add('on');
+  renderGymExList(week, day, exercises);
+  document.getElementById('addExBtn').onclick=function(){addGymEx(week,day);};
+  document.getElementById('resetGymBtn').onclick=function(){resetGymWorkout(week,day);};
+  document.getElementById('doneGymBtn').onclick=function(){document.getElementById('overlay').classList.remove('on');};
+}
+
+function renderGymExList(week, day, exercises){
+  var list=document.getElementById('gymExList');
+  if(!list) return;
+  list.innerHTML='';
+  exercises.forEach(function(ex, i){
+    var card=document.createElement('div');
+    card.style.cssText='background:var(--s2);border-radius:var(--rs);padding:11px 12px;margin-bottom:8px;';
+    var header=document.createElement('div');
+    header.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;';
+    var nameInput=document.createElement('input');
+    nameInput.type='text';
+    nameInput.value=ex.name;
+    nameInput.style.cssText='font-size:13px;font-weight:500;color:var(--tx);background:transparent;border:none;border-bottom:1px solid var(--br2);padding:2px 0;flex:1;margin-right:10px;font-family:sans-serif;min-width:0;';
+    nameInput.onchange=function(){updateGymEx(week,day,i,'name',this.value);};
+    var removeBtn=document.createElement('button');
+    removeBtn.textContent='Remove';
+    removeBtn.style.cssText='background:var(--rdd);border:1px solid rgba(185,28,28,0.25);color:var(--rd);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:600;cursor:pointer;font-family:sans-serif;flex-shrink:0;';
+    removeBtn.onclick=function(){deleteGymEx(week,day,i);};
+    header.appendChild(nameInput);
+    header.appendChild(removeBtn);
+    var grid=document.createElement('div');
+    grid.style.cssText='display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;';
+    [
+      {label:'Sets',field:'sets',val:ex.sets,type:'number',placeholder:''},
+      {label:'Reps',field:'reps',val:ex.reps,type:'text',placeholder:'e.g. 10'},
+      {label:'Weight',field:'weight',val:ex.weight,type:'text',placeholder:'e.g. 60kg'}
+    ].forEach(function(col){
+      var wrap=document.createElement('div');
+      var lbl=document.createElement('div');
+      lbl.textContent=col.label;
+      lbl.style.cssText='font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--mu);margin-bottom:4px;';
+      var inp=document.createElement('input');
+      inp.type=col.type;
+      inp.value=col.val;
+      if(col.placeholder) inp.placeholder=col.placeholder;
+      inp.style.cssText='width:100%;padding:7px 8px;border:1px solid var(--br2);border-radius:var(--rs);font-size:14px;font-weight:500;font-family:sans-serif;background:var(--s1);color:var(--tx);';
+      var fieldName=col.field;
+      inp.onchange=function(){updateGymEx(week,day,i,fieldName,this.value);};
+      wrap.appendChild(lbl);
+      wrap.appendChild(inp);
+      grid.appendChild(wrap);
+    });
+    card.appendChild(header);
+    card.appendChild(grid);
+    list.appendChild(card);
+  });
+}
+function updateGymEx(week, day, idx, field, value){
+  var exercises=getGymWorkout(week,day);
+  if(!exercises[idx]) return;
+  if(field==='sets') exercises[idx][field]=parseInt(value)||1;
+  else exercises[idx][field]=value;
+  saveGymWorkout(week,day,exercises);
+}
+
+function deleteGymEx(week, day, idx){
+  var exercises=getGymWorkout(week,day);
+  exercises.splice(idx,1);
+  saveGymWorkout(week,day,exercises);
+  renderGymExList(week,day,exercises);
+}
+
+function addGymEx(week, day){
+  var exercises=getGymWorkout(week,day);
+  exercises.push({name:'New exercise',sets:3,reps:'10',weight:''});
+  saveGymWorkout(week,day,exercises);
+  renderGymExList(week,day,exercises);
+}
+
+function resetGymWorkout(week, day){
+  localStorage.removeItem('gym-'+week+'-'+day);
+  var exercises=getGymWorkout(week,day);
+  renderGymExList(week,day,exercises);
+  toast('Workout reset to default');
+}
+
+// ── FOOD TAB ─────────────────────────────────────────────────────────────────
+function getCustomFoods(){
+  return JSON.parse(localStorage.getItem('customFoods')||'[]');
+}
+function saveCustomFoods(arr){
+  localStorage.setItem('customFoods',JSON.stringify(arr));
+}
+
+function renderFoodTab(q){
+  var query=(q||'').toLowerCase().trim();
+
+  // Search results
+  var resultsEl=document.getElementById('foodTabResults');
+  if(resultsEl){
+    if(!query){
+      resultsEl.innerHTML='';
+    } else {
+      var custom=getCustomFoods();
+      var allItems=FOODS.map(function(f){return {src:'lib',food:f};}).concat(
+        custom.map(function(f){return {src:'custom',food:f};}));
+      var matches=allItems.filter(function(item){
+        var f=item.food;
+        return f.n.toLowerCase().indexOf(query)>=0||(f.cat||'').toLowerCase().indexOf(query)>=0;
+      });
+      if(matches.length===0){
+        resultsEl.innerHTML='<div style="font-size:12px;color:var(--mu);padding:8px 0;">No results found.</div>';
+      } else {
+        window._ftm=matches;
+        var ov=getLibOverrides();
+        resultsEl.innerHTML=matches.map(function(item,i){
+          var f=item.food;
+          var isLib=item.src==='lib';
+          var foodIdx=isLib?FOODS.indexOf(f):-1;
+          var kcalShow=(isLib&&ov[foodIdx]!==undefined)?ov[foodIdx].k:f.k;
+          var fp=isLib?(ov[foodIdx]&&ov[foodIdx].p!==undefined?ov[foodIdx].p:(f.p||0)):(f.p||0);
+          var fc=isLib?(ov[foodIdx]&&ov[foodIdx].c!==undefined?ov[foodIdx].c:(f.c||0)):(f.c||0);
+          var ff=isLib?(ov[foodIdx]&&ov[foodIdx].f!==undefined?ov[foodIdx].f:(f.f||0)):(f.f||0);
+          var macroStr=(fp||fc||ff)?'P:'+fp+'g  C:'+fc+'g  F:'+ff+'g':'';
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 10px;margin-bottom:3px;background:var(--s2);border-radius:var(--rs);">'+
+            '<div style="min-width:0;padding-right:8px;cursor:'+(isLib?'pointer':'default')+'" onclick="'+(isLib?'openLibFoodEdit('+foodIdx+')':'')+'" >'+
+            '<div style="font-size:12px;color:var(--tx);line-height:1.4;">'+f.n+'</div>'+
+            '<div style="font-size:10px;color:var(--mu);margin-top:1px;">'+(f.cat||'My foods')+(macroStr?' &middot; '+macroStr:'')+'</div>'+
+            '</div>'+
+            '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">'+
+            '<span style="font-size:12px;font-weight:600;color:var(--gn);">'+kcalShow+' kcal</span>'+
+            '<button onclick="addFoodByFtIdx('+i+')" style="padding:4px 9px;border-radius:7px;border:none;background:var(--gn);color:#fff;font-size:10px;font-weight:600;cursor:pointer;font-family:sans-serif;">+ Log</button>'+
+            '</div></div>';
+        }).join('');
+      }
+    }
+  }
+
+  // Custom foods list
+  var customEl=document.getElementById('customFoodsList');
+  if(customEl){
+    var custom=getCustomFoods();
+    if(custom.length===0){
+      customEl.innerHTML='<div style="font-size:12px;color:var(--mu);line-height:1.7;">No custom foods yet. Tap <strong>+ Add food</strong> to add your first one.</div>';
+    } else {
+      customEl.innerHTML=custom.map(function(f,i){
+        var macros=[];
+        if(f.p){macros.push('P:'+f.p+'g');}
+        if(f.c){macros.push('C:'+f.c+'g');}
+        if(f.f){macros.push('F:'+f.f+'g');}
+        var macroStr=macros.join('  ');
+        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--br);">'+
+          '<div style="min-width:0;padding-right:8px;">'+
+          '<div style="font-size:12px;font-weight:500;color:var(--tx);">'+f.n+'</div>'+
+          '<div style="font-size:10px;color:var(--mu);margin-top:1px;">'+(f.cat||'My foods')+' &middot; '+f.k+' kcal'+(macroStr?' &middot; '+macroStr:'')+'</div>'+
+          '</div>'+
+          '<div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">'+
+          '<button onclick="editCustomFood('+i+')" style="padding:4px 9px;border-radius:7px;border:1px solid var(--br2);background:var(--s2);color:var(--mu);font-size:10px;font-weight:500;cursor:pointer;font-family:sans-serif;">Edit</button>'+
+          '<button onclick="deleteCustomFood('+i+')" style="padding:4px 9px;border-radius:7px;border:1px solid rgba(185,28,28,0.25);background:var(--rdd);color:var(--rd);font-size:10px;font-weight:500;cursor:pointer;font-family:sans-serif;">Delete</button>'+
+          '</div></div>';
+      }).join('')+'<div style="font-size:10px;color:var(--mu);padding-top:8px;">'+custom.length+' custom food'+(custom.length===1?'':'s')+' saved</div>';
+    }
+  }
+
+  // Built-in library browse
+  var libEl=document.getElementById('foodLibraryBrowse');
+  if(libEl&&!query){
+    var cats={};
+    var catOrder=[];
+    FOODS.forEach(function(f){
+      if(!cats[f.cat]){cats[f.cat]=[];catOrder.push(f.cat);}
+      cats[f.cat].push(f);
+    });
+    var preferred=['Your meals','Your dinners','Protein','Carbs','Dairy','Legumes','Veg','Fats'];
+    var ordered=preferred.filter(function(c){return cats[c];});
+    window._libMatches=[];
+    libEl.innerHTML=ordered.map(function(cat){
+      var items=cats[cat];
+      var ov=getLibOverrides();
+      var itemsHtml=items.map(function(f){
+        var foodIdx=FOODS.indexOf(f);
+        var dispKcal=(ov[foodIdx]!==undefined)?ov[foodIdx].k:f.k;
+        var macroStr=(f.p!==undefined||f.c!==undefined||f.f!==undefined)?'P:'+fd(f,'p')+'g  C:'+fd(f,'c')+'g  F:'+fd(f,'f')+'g':'';
+        return '<div onclick="openLibFoodEdit('+foodIdx+')" style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--br);cursor:pointer;-webkit-tap-highlight-color:transparent;">'+
+          '<div style="min-width:0;padding-right:8px;">'+
+          '<div style="font-size:12px;color:var(--tx);line-height:1.4;">'+f.n+'</div>'+
+          (macroStr?'<div style="font-size:10px;color:var(--mu);margin-top:2px;">'+macroStr+'</div>':'')+
+          '</div>'+
+          '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">'+
+          '<span style="font-size:12px;font-weight:600;color:var(--gn);">'+dispKcal+' kcal</span>'+
+          '<span style="font-size:12px;color:var(--mu2);">&#8250;</span>'+
+          '</div></div>';
+      }).join('');
+      return '<div>'+
+        '<div style="font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--mu);padding:10px 0 5px;border-top:1px solid var(--br);margin-top:4px;">'+cat+'</div>'+
+        itemsHtml+'</div>';
+    }).join('');
+  } else if(libEl&&query){
+    libEl.innerHTML='';
+  }
+}
+
+function addFoodByFtIdx(i){
+  var item=window._ftm&&window._ftm[i];
+  if(!item) return;
+  var f=item.food||item;
+  var ov=getLibOverrides();
+  var libIdx=item.src==='lib'?FOODS.indexOf(f):-1;
+  var kcal=(libIdx>=0&&ov[libIdx]!==undefined)?ov[libIdx].k:f.k;
+  addFoodToLog(f.n,kcal);
+  toast(f.n.split('(')[0].trim()+' logged - '+kcal+' kcal');
+}
+
+function openAddFood(){
+  openAddFoodSheet(null,null);
+}
+
+// ── MISSING FOOD LOGGER FUNCTIONS ────────────────────────────────────────────
+function fd(f,field){
+  return f&&f[field]!==undefined?f[field]:0;
+}
+function fdF(f,field){
+  if(!f||f[field]===undefined) return '-';
+  return f[field]+'g';
+}
+function getLibOverrides(){
+  return JSON.parse(localStorage.getItem('libOverrides')||'{}');
+}
+function saveLibOverrides(obj){
+  localStorage.setItem('libOverrides',JSON.stringify(obj));
+}
+function addFoodToLog(name,kcal){
+  var key='food-'+CW+'-'+CD;
+  var entries=JSON.parse(localStorage.getItem(key)||'[]');
+  entries.push({n:name,k:kcal,id:Date.now()});
+  localStorage.setItem(key,JSON.stringify(entries));
+  closeSh();
+  renderToday();
+  toast(name.split('(')[0].trim()+' added - '+kcal+' kcal');
+}
+function removeFoodEntry(id){
+  var key='food-'+CW+'-'+CD;
+  var entries=JSON.parse(localStorage.getItem(key)||'[]');
+  entries=entries.filter(function(e){return e.id!==id;});
+  localStorage.setItem(key,JSON.stringify(entries));
+  renderToday();
+}
+renderToday();
+</script>
+</body>
+</html>
